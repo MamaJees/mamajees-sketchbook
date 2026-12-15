@@ -1,6 +1,6 @@
 {
   "name": "@mamajees/sketchbook",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MamaJees storefront sketchbook tokens + doodle UI (Radix wrappers)",
   "license": "MIT",
   "type": "module",
@@ -20,7 +20,8 @@
       "import": "./dist/icons.js"
     },
     "./theme.css": "./dist/theme.css",
-    "./utilities.css": "./dist/utilities.css"
+    "./utilities.css": "./dist/utilities.css",
+    "./fonts.css": "./dist/fonts/fonts.css"
   },
   "files": [
     "dist",
@@ -50,10 +51,6 @@
     "lucide-react": "^0.577.0"
   },
   "devDependencies": {
-    "@fontsource-variable/shantell-sans": "^5.3.1",
-    "@fontsource/aref-ruqaa": "^5.3.1",
-    "@fontsource/farsan": "^5.3.1",
-    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

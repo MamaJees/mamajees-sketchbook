@@ -1,18 +1,18 @@
 import { createContext, useContext, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
-const SketchAnimateContext = createContext(true);
+const SketchAnimateContext = createContext(false);
 
 export type SketchAnimateProviderProps = {
-  /** When true, descendant sketch borders / doodles boil. Default true. */
+  /** When true, descendant sketch borders / doodles boil. Default false — opt in. */
   animate?: boolean;
   className?: string;
   children: ReactNode;
 } & Omit<HTMLAttributes<HTMLDivElement>, "children">;
 
-/** Scope for ink-line boil. Wrap a page (or gallery) so chrome feels alive. */
+/** Scope for ink-line boil. Opt in with `animate` (default off). */
 export function SketchAnimateProvider({
-  animate = true,
+  animate = false,
   className,
   children,
   ...props
@@ -30,7 +30,7 @@ export function SketchAnimateProvider({
   );
 }
 
-/** Resolved alive flag: explicit override wins, else nearest provider (default on). */
+/** Resolved alive flag: explicit override wins, else nearest provider (default off). */
 export function useSketchAnimate(override?: boolean) {
   const scope = useContext(SketchAnimateContext);
   return override ?? scope;

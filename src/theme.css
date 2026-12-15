@@ -16,12 +16,12 @@
   /* aqua retired as third accent — aliases sky */
   --color-aqua: #d9e3ff;
 
-  /* fontsource-variable registers "Shantell Sans Variable"; INFM bounce on headings */
+  /* Vendored @mamajees/sketchbook/fonts.css — Shantell Variable + INFM on headings */
   --font-display: "Shantell Sans Variable", "Shantell Sans", cursive, system-ui, sans-serif;
   --font-body: "Farsan", ui-sans-serif, system-ui, sans-serif;
-  /* Aref Ruqaa = pen-like Urdu display; Nastaliq = longer Urdu copy */
-  --font-urdu: "Aref Ruqaa", "Noto Nastaliq Urdu", serif;
-  --font-urdu-body: "Noto Nastaliq Urdu", "Aref Ruqaa", serif;
+  /* Marhey = playful Urdu display; Nastaliq = longer Urdu copy */
+  --font-urdu: "Marhey", "Noto Nastaliq Urdu", serif;
+  --font-urdu-body: "Noto Nastaliq Urdu", "Marhey", serif;
 
   --radius-sketch: 18px 6px 22px 8px / 8px 22px 6px 18px;
   --radius-blob: 12px 5px 14px 6px / 6px 14px 5px 12px;

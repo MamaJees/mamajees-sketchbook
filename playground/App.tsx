@@ -329,7 +329,7 @@ export function App() {
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               <div className="space-y-2">
                 <p className="font-body text-xs tracking-wide text-graphite uppercase">
-                  Urdu display · Aref Ruqaa
+                  Urdu display · Marhey
                 </p>
                 <p className="font-urdu text-3xl font-bold text-ink" lang="ur" dir="rtl">
                   تازہ کاراہی

@@ -2,7 +2,7 @@
 
 MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, and scene helpers. **Doodlatar** avatars are a separate package ([`@mamajees/doodlatar`](https://www.npmjs.com/package/@mamajees/doodlatar) on npm), re-exported here for convenience.
 
-**Type:** Shantell Sans Variable (headings, bold + `INFM` bounce) + Farsan (body) + Aref Ruqaa (Urdu titles) + Noto Nastaliq Urdu (Urdu body).
+**Type:** Shantell Sans Variable (headings, bold + `INFM` bounce) + Farsan (body) + Marhey (Urdu titles) + Noto Nastaliq Urdu (Urdu body). Faces are vendored — import `@mamajees/sketchbook/fonts.css`.
 
 **Colors:** Warm sketchbook paper (`#fbfaf7`). Theme **accent** flips — light sharp coral-orange (`#e0603f`), dark soft sky-blue (`#d9e3ff`). Peach washes, ink, graphite. `aqua` aliases `sky`.
 
@@ -15,7 +15,7 @@ Visual source of truth: [exploration `docs/design/DESIGN.md`](https://github.com
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.3.0
+npm install github:MamaJees/mamajees-sketchbook#v0.4.0
 ```
 
 When published:
@@ -30,12 +30,13 @@ npm install @mamajees/sketchbook
 
 ```css
 @import "tailwindcss";
+@import "@mamajees/sketchbook/fonts.css";
 @import "@mamajees/sketchbook/theme.css";
 @import "@mamajees/sketchbook/utilities.css";
 @source "../node_modules/@mamajees/sketchbook/dist";
 ```
 
-Load fonts in the app (e.g. `@fontsource-variable/shantell-sans/full.css` + `@fontsource/farsan`).
+Fonts ship inside the package (OFL). No Google Fonts or `@fontsource/*` required.
 
 Mount filters + cursors once in the root layout (filters required for sketch outlines; cursors default on):
 
@@ -88,7 +89,7 @@ Prefer importing avatars from `@mamajees/doodlatar` directly (and `@mamajees/doo
 
 Light/dark: toggle the `dark` class on `document.documentElement`, or use `useSketchTheme()`. Primary buttons use `bg-accent` (orange ↔ blue with theme).
 
-**Alive boil:** wrap the app in `SketchAnimateProvider` (default on) so sketch borders, doodle icons, and scribble underlines wiggle via the rough filters. Pass `animate={false}` on a control (or turn the provider off) to freeze; `animate` on `Button` / `Card` / `Input` / `Squiggle` / etc. forces on or off per instance. Honors `prefers-reduced-motion`.
+**Alive boil:** off by default. Wrap with `SketchAnimateProvider animate` (or `animate={true}` on a control) so sketch borders, doodle icons, and scribble underlines wiggle. Explicit `animate={false}` freezes an instance even inside a live provider. Honors `prefers-reduced-motion`.
 
 **Cursors:** `<SketchCursors />` (default on) applies Sharlene Yap’s Mousey pack and shows the bottom-right credit when enabled.
 

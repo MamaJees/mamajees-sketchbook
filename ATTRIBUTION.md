@@ -33,6 +33,8 @@ Food / sketch doodles in `@mamajees/sketchbook` (`Sun`, `Coffee`, `Whisk`, Steam
 
 ## Fonts
 
+WOFF2 files ship under `dist/fonts/` (import `@mamajees/sketchbook/fonts.css`). OFL texts in `dist/fonts/licenses/`. No Google Fonts CDN dependency.
+
 ### Shantell Sans
 
 Used for headings (`font-display`) with the **INFM** (informal / bounce) axis.
@@ -47,12 +49,12 @@ Used for body / normal UI copy (`font-body`, `font-hand`).
 - License: [SIL Open Font License 1.1](https://scripts.sil.org/OFL)
 - [Farsan](https://fonts.google.com/specimen/Farsan) by Netvirta / Google Fonts distribution
 
-### Aref Ruqaa & Noto Nastaliq Urdu
+### Marhey & Noto Nastaliq Urdu
 
-Used for Urdu display and body.
+Used for Urdu display (`font-urdu` → Marhey) and Urdu body (`font-urdu-body` → Nastaliq).
 
 - Licenses: SIL Open Font License 1.1
-- [Aref Ruqaa](https://github.com/aliftype/aref-ruqaa), [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq-urdu)
+- [Marhey](https://github.com/namelatype/Marhey), [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq-urdu)
 
 ## Using doodlized Lucide
 

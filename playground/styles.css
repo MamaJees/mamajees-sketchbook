@@ -1,11 +1,5 @@
-/* full = wght + INFM (+ other axes) so bounce works; family name is "Shantell Sans Variable" */
-@import "@fontsource-variable/shantell-sans/full.css";
-@import "@fontsource/farsan/latin.css";
-@import "@fontsource/farsan/latin-ext.css";
-@import "@fontsource/aref-ruqaa/400.css";
-@import "@fontsource/aref-ruqaa/700.css";
-@import "@fontsource/noto-nastaliq-urdu/400.css";
-@import "@fontsource/noto-nastaliq-urdu/700.css";
+/* Vendored faces (no Google / fontsource runtime) */
+@import "../src/fonts/fonts.css";
 
 @import "tailwindcss";
 @import "../src/theme.css";
