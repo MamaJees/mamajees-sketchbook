@@ -20,6 +20,15 @@ Lucide is based on [Feather](https://feathericons.com):
 
 Food / sketch doodles in `@mamajees/sketchbook` (`Sun`, `Coffee`, `Whisk`, Steam, Chilli, etc.) and **Doodlatar** critter art are original MamaJees Sketchbook artwork.
 
+### Shar Mouse cursors (not MIT)
+
+`<SketchCursors />` ships Sharlene Yap’s **Mousey Cursor** (outlined) PNG pack.
+
+- Credit: [sharyap.com](https://www.sharyap.com/) / `@_yapsharlene` / `hi@sharyap.com`
+- Terms: free for personal use; do **not** sell or monetize the cursors; do **not** claim them as your own
+- These assets are **not** covered by the `@mamajees/sketchbook` MIT license
+- When cursors are enabled, the component shows a fixed “cursors by shar” link (same credit as MamaJees custom-login)
+
 ## Fonts
 
 ### Shantell Sans

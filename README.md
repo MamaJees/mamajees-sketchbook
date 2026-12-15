@@ -1,12 +1,14 @@
 # @mamajees/sketchbook
 
-MamaJees storefront design tokens and doodle UI. **Radix** owns accessible behavior; this package wraps it with cream/terracotta/navy sketch chrome, rough SVG edges, food doodles, and **Doodlatar** (seeded critter faces).
+MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, scene helpers, and **Doodlatar**.
 
 **Type:** Shantell Sans Variable (headings, bold + `INFM` bounce) + Farsan (body) + Aref Ruqaa (Urdu titles) + Noto Nastaliq Urdu (Urdu body).
 
-**Icons:** Hand food doodles on the package root; **all Lucide icons** doodlized at `@mamajees/sketchbook/icons`. Licenses and credits: [ATTRIBUTION.md](./ATTRIBUTION.md).
+**Colors:** Warm sketchbook paper (`#fbfaf7`). Theme **accent** flips — light sharp coral-orange (`#e0603f`), dark soft sky-blue (`#d9e3ff`). Peach washes, ink, graphite. `aqua` aliases `sky`.
 
-Visual source of truth: [exploration `docs/design/DESIGN.md`](https://github.com/Ahmed-Mohiuddin-Shah/exploration/blob/main/docs/design/DESIGN.md) (local clone may differ).
+**Icons:** Hand food doodles on the package root; **all Lucide icons** doodlized at `@mamajees/sketchbook/icons`. Scene: `WashiTape`, `SketchScene`. Licenses: [ATTRIBUTION.md](./ATTRIBUTION.md).
+
+Visual source of truth: [exploration `docs/design/DESIGN.md`](https://github.com/Ahmed-Mohiuddin-Shah/exploration/blob/main/docs/design/DESIGN.md) (local clone may differ). Custom-login should consume this package rather than forking a palette.
 
 ## Install
 
@@ -33,20 +35,27 @@ npm install @mamajees/sketchbook
 @source "../node_modules/@mamajees/sketchbook/dist";
 ```
 
-Mount filters once in the root layout (required for sketch outlines and doodle icons):
+Load fonts in the app (e.g. `@fontsource-variable/shantell-sans/full.css` + `@fontsource/farsan`).
+
+Mount filters + cursors once in the root layout (filters required for sketch outlines; cursors default on):
 
 ```tsx
-import { RoughFilters } from "@mamajees/sketchbook";
+import { RoughFilters, SketchCursors } from "@mamajees/sketchbook";
 
 export function RootLayout({ children }) {
   return (
     <>
       <RoughFilters />
+      <SketchCursors /> {/* enabled + “cursors by shar” credit by default */}
       {children}
     </>
   );
 }
 ```
+
+Pass `enabled={false}` (or `attribution={false}`) to turn cursors / the credit chip off. See [ATTRIBUTION.md](./ATTRIBUTION.md) for Shar Mouse terms (not covered by package MIT).
+
+**Scrollbars:** importing `utilities.css` doodlizes the native window scrollbar. Use `ScrollArea` / `SketchScrollbar` for in-app scroll regions (rough ink thumb).
 
 Optional anti-flash theme script (class strategy on `<html>`):
 
@@ -65,6 +74,8 @@ import {
   DialogContent,
   DialogTitle,
   Doodlatar,
+  WashiTape,
+  SketchScene,
 } from "@mamajees/sketchbook";
 import { Check, ShoppingCart } from "@mamajees/sketchbook/icons";
 
@@ -73,7 +84,11 @@ import { Check, ShoppingCart } from "@mamajees/sketchbook/icons";
 <Doodlatar seed="user@example.com" name="Ayesha" />
 ```
 
-Light/dark: toggle the `dark` class on `document.documentElement`, or use `useSketchTheme()`.
+Light/dark: toggle the `dark` class on `document.documentElement`, or use `useSketchTheme()`. Primary buttons use `bg-accent` (orange ↔ blue with theme).
+
+**Alive boil:** wrap the app in `SketchAnimateProvider` (default on) so sketch borders, doodle icons, and scribble underlines wiggle via the rough filters. Pass `animate={false}` on a control (or turn the provider off) to freeze; `animate` on `Button` / `Card` / `Input` / `Squiggle` / etc. forces on or off per instance. Honors `prefers-reduced-motion`.
+
+**Cursors:** `<SketchCursors />` (default on) applies Sharlene Yap’s Mousey pack and shows the bottom-right credit when enabled.
 
 Regenerate doodlized Lucide exports after upgrading `lucide-react`:
 

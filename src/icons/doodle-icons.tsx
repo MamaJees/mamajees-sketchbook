@@ -1,29 +1,38 @@
-import type { ReactNode } from "react";
+import type { ReactNode, SVGProps } from "react";
+import { cn } from "../lib/cn";
+import { sketchAnimateClass } from "../theme/sketch-animate";
 
-type IconProps = { className?: string };
+export type DoodleFoodIconProps = SVGProps<SVGSVGElement> & {
+  /** Boil the rough stroke. Inherit `SketchAnimateProvider` when omitted. */
+  animate?: boolean;
+};
 
 // Hand-drawn line icons on a 64x64 grid. Stroke colour comes from `currentColor`.
+// Always sketch-rough so they match Lucide `doodlize` (turbulence on the ink).
 const icon = (children: ReactNode) =>
-  function Icon({ className = "" }: IconProps) {
+  function Icon({ className, animate, ...rest }: DoodleFoodIconProps) {
     return (
       <svg
         viewBox="0 0 64 64"
-        className={`h-full w-full ${className}`}
+        className={cn("sketch-rough h-full w-full", sketchAnimateClass(animate), className)}
         fill="none"
         stroke="currentColor"
         strokeWidth={2.25}
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden
+        {...rest}
       >
         {children}
       </svg>
     );
   };
 
-// Four-point rounded sparkle centred on 0,0; placed with translate/scale.
+// Four-point sparkle centred on 0,0; placed with translate/scale.
 const SPARKLE = "M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z";
-const sparkle = (x: number, y: number, s: number) => <path d={SPARKLE} transform={`translate(${x} ${y}) scale(${s})`} />;
+const sparkle = (x: number, y: number, s: number) => (
+  <path d={SPARKLE} transform={`translate(${x} ${y}) scale(${s})`} />
+);
 
 export const Sun = icon(
   <>

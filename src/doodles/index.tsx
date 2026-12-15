@@ -1,9 +1,15 @@
-import type { ReactNode, SVGProps } from "react";
+import type { HTMLAttributes, ReactNode, SVGProps } from "react";
 import { cn } from "../lib/cn";
+import { sketchAnimateClass } from "../theme/sketch-animate";
+import { Moon, Stars, Sun } from "../icons/doodle-icons";
 
-type Props = SVGProps<SVGSVGElement> & { className?: string };
+type Props = SVGProps<SVGSVGElement> & {
+  className?: string;
+  /** Boil the rough stroke. Inherit scope when omitted. */
+  animate?: boolean;
+};
 
-function Doodle({ className, children, ...rest }: Props & { children: ReactNode }) {
+function Doodle({ className, animate, children, ...rest }: Props & { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 64 64"
@@ -13,8 +19,7 @@ function Doodle({ className, children, ...rest }: Props & { children: ReactNode 
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={cn("h-10 w-10 text-coral", className)}
-      style={{ filter: "url(#rough)", ...rest.style }}
+      className={cn("sketch-rough h-10 w-10 text-accent", sketchAnimateClass(animate), className)}
       {...rest}
     >
       {children}
@@ -64,7 +69,7 @@ export function Loop(props: Props) {
   );
 }
 
-export function Squiggle({ className, ...rest }: Props) {
+export function Squiggle({ className, animate, ...rest }: Props) {
   return (
     <svg
       viewBox="0 0 120 24"
@@ -74,8 +79,7 @@ export function Squiggle({ className, ...rest }: Props) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={cn("h-6 w-28 text-coral", className)}
-      style={{ filter: "url(#rough)", ...rest.style }}
+      className={cn("sketch-rough h-6 w-28 text-accent", sketchAnimateClass(animate), className)}
       {...rest}
     >
       <path d="M4 14c10-10 18 8 28 0s18-10 28 0 18 8 28 0 18-10 24 2" />
@@ -98,5 +102,55 @@ export function Cart(props: Props) {
       <circle cx="28" cy="52" r="3" />
       <circle cx="46" cy="52" r="3" />
     </Doodle>
+  );
+}
+
+/** Washi tape strip — peach in light, accent wash in dark. */
+export function WashiTape({
+  className,
+  ...props
+}: HTMLAttributes<HTMLSpanElement>) {
+  return <span aria-hidden className={cn("sketch-tape", className)} {...props} />;
+}
+
+type SceneMode = "light" | "dark" | "auto";
+
+/** Sun / moon / stars cluster for page atmosphere (login scene tones). */
+export function SketchScene({
+  mode = "auto",
+  className,
+}: {
+  mode?: SceneMode;
+  className?: string;
+}) {
+  const showSun = mode === "light" || mode === "auto";
+  const showNight = mode === "dark" || mode === "auto";
+  return (
+    <div
+      className={cn("pointer-events-none flex items-end gap-3", className)}
+      aria-hidden
+    >
+      {showSun && (
+        <Sun className={cn("h-10 w-10 sketch-tone-sun", mode === "auto" && "dark:hidden")} />
+      )}
+      {showNight && (
+        <>
+          <Moon
+            className={cn(
+              "h-9 w-9 text-accent",
+              mode === "auto" && "hidden dark:block",
+              mode === "dark" && "block",
+            )}
+          />
+          <Stars
+            className={cn(
+              "h-10 w-10 text-sky",
+              mode === "auto" && "hidden dark:block",
+              mode === "dark" && "block",
+            )}
+          />
+        </>
+      )}
+    </div>
   );
 }

@@ -14,6 +14,10 @@ import {
   Sun,
   Moon,
   Monitor,
+  WashiTape,
+  SketchScene,
+  SketchAnimateProvider,
+  SketchCursors,
   useSketchTheme,
   doodlize,
   Accordion,
@@ -117,7 +121,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="scroll-mt-28 space-y-4 border-b border-paper-deep/40 py-12 last:border-0">
       <h2 className="font-display text-2xl tracking-tight text-ink md:text-3xl">{title}</h2>
-      <Squiggle className="text-coral" />
+      <Squiggle />
       <div className="space-y-4 pt-2">{children}</div>
     </section>
   );
@@ -174,11 +178,14 @@ export function App() {
   const [seed, setSeed] = useState("mama@jees.com");
   const [progress] = useState(62);
   const [slider, setSlider] = useState([40]);
+  const [alive, setAlive] = useState(true);
+  const [cursors, setCursors] = useState(true);
 
   return (
     <TooltipProvider>
       <RoughFilters />
-      <div className="sketch-canvas min-h-screen">
+      <SketchCursors enabled={cursors} />
+      <SketchAnimateProvider animate={alive} className="sketch-canvas min-h-screen">
         <header className="sticky top-0 z-40 border-b border-paper-deep/30 bg-paper/90 backdrop-blur-sm">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
             <div>
@@ -187,28 +194,38 @@ export function App() {
               </p>
               <p className="font-body text-sm text-graphite">@mamajees/sketchbook · Radix + doodles</p>
             </div>
-            <div className="flex items-center gap-1" role="group" aria-label="Theme">
-              {(
-                [
-                  ["light", Sun],
-                  ["system", Monitor],
-                  ["dark", Moon],
-                ] as const
-              ).map(([value, Icon]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setTheme(value)}
-                  className={`sketch-btn sketch-focus flex h-10 w-10 items-center justify-center ${
-                    theme === value ? "bg-peach" : "bg-transparent"
-                  }`}
-                  aria-pressed={theme === value}
-                  title={value}
-                >
-                  <Icon className="h-5 w-5 text-pen" />
-                </button>
-              ))}
-              <span className="ml-2 font-body text-xs text-graphite">resolved: {resolved}</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="font-body flex items-center gap-2 text-sm text-ink">
+                <Switch checked={alive} onCheckedChange={setAlive} aria-label="Alive boil" />
+                Alive
+              </label>
+              <label className="font-body flex items-center gap-2 text-sm text-ink">
+                <Switch checked={cursors} onCheckedChange={setCursors} aria-label="Shar Mouse cursors" />
+                Cursors
+              </label>
+              <div className="flex items-center gap-1" role="group" aria-label="Theme">
+                {(
+                  [
+                    ["light", Sun],
+                    ["system", Monitor],
+                    ["dark", Moon],
+                  ] as const
+                ).map(([value, Icon]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setTheme(value)}
+                    className={`sketch-btn sketch-focus flex h-10 w-10 items-center justify-center ${
+                      theme === value ? "bg-peach" : "bg-transparent"
+                    }`}
+                    aria-pressed={theme === value}
+                    title={value}
+                  >
+                    <Icon className="h-5 w-5 text-pen" />
+                  </button>
+                ))}
+                <span className="ml-2 font-body text-xs text-graphite">resolved: {resolved}</span>
+              </div>
             </div>
           </div>
         </header>
@@ -219,7 +236,7 @@ export function App() {
               Component gallery
             </h1>
             <p className="font-body mt-3 max-w-prose text-lg text-graphite">
-              Cream paper, terracotta doodles, navy notes — every Radix wrapper and sketch primitive in one place.
+              Bright sketchbook paper, orange accent in light / blue in dark — sketch borders boil when Alive is on.
             </p>
             <p className="font-urdu mt-3 text-3xl font-bold" lang="ur" dir="rtl">
               ماما جیز سکیچ بک
@@ -228,6 +245,28 @@ export function App() {
               کاغذ، خاکے، اور باورچی خانے کی یادیں — یہ سکیچ بک اسٹورفرنٹ کے لیے ہے۔
             </p>
           </div>
+
+          <Section title="Scene & decorations">
+            <p className="font-body text-sm text-graphite">
+              Login-style atmosphere from the package: washi tape, sun/moon/stars, accent squiggle.
+            </p>
+            <div className="relative mx-auto max-w-md">
+              <Card className="relative overflow-visible pt-8">
+                <WashiTape className="-top-3 left-6 -rotate-6" />
+                <WashiTape className="right-8 -bottom-3 rotate-3" />
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-display text-xl text-ink">Kitchen note</p>
+                    <Squiggle className="mt-1" />
+                    <p className="font-body mt-3 text-sm text-graphite">
+                      Pasted card on paper with washi — same grammar as custom-login doodle chrome.
+                    </p>
+                  </div>
+                  <SketchScene />
+                </div>
+              </Card>
+            </div>
+          </Section>
 
           <Section title="Typography">
             <div className="grid gap-8 md:grid-cols-2">
@@ -313,6 +352,48 @@ export function App() {
                   </button>
                 );
               })}
+            </div>
+          </Section>
+
+          <Section title="Alive boil">
+            <p className="font-body text-sm text-graphite">
+              Header <span className="text-ink">Alive</span> toggles{" "}
+              <code className="text-pen">SketchAnimateProvider</code>. Per-control{" "}
+              <code className="text-pen">animate</code> forces on or off.
+            </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-3">
+                <p className="font-display text-lg text-ink">Forced on</p>
+                <Squiggle animate />
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button animate leadingIcon={<ShoppingCart />}>
+                    Wiggle CTA
+                  </Button>
+                  <Badge animate tone="peach">
+                    boiling
+                  </Badge>
+                  <ScribbleLink animate href="#alive">
+                    crawling underline
+                  </ScribbleLink>
+                </div>
+                <Input animate placeholder="Boiling border…" className="max-w-xs" />
+              </div>
+              <div className="space-y-3">
+                <p className="font-display text-lg text-ink">Forced off</p>
+                <Squiggle animate={false} />
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button animate={false} variant="outline">
+                    Still outline
+                  </Button>
+                  <Badge animate={false} tone="sky">
+                    static
+                  </Badge>
+                  <ScribbleLink animate={false} href="#alive">
+                    still underline
+                  </ScribbleLink>
+                </div>
+                <Input animate={false} placeholder="Static border…" className="max-w-xs" />
+              </div>
             </div>
           </Section>
 
@@ -542,7 +623,7 @@ export function App() {
                 </PopoverTrigger>
                 <PopoverContent className="space-y-3">
                   <p className="font-hand text-lg font-semibold text-ink">Pickup window</p>
-                  <Squiggle className="text-coral" />
+                  <Squiggle />
                   <p className="text-sm text-graphite">
                     Today 5–7pm · leave a note for the kitchen if you need mild spice.
                   </p>
@@ -595,6 +676,11 @@ export function App() {
           </Section>
 
           <Section title="Media & scroll">
+            <p className="font-body text-sm text-graphite">
+              Page scrollbar is doodled in <code className="text-pen">utilities.css</code>.{" "}
+              <code className="text-pen">ScrollArea</code> mounts{" "}
+              <code className="text-pen">SketchScrollbar</code> (rough ink thumb).
+            </p>
             <div className="grid gap-6 md:grid-cols-2">
               <AspectRatio ratio={16 / 9} className="sketch overflow-hidden bg-sky">
                 <div className="flex h-full items-center justify-center font-display">16:9</div>
@@ -616,7 +702,7 @@ export function App() {
             <Separator className="my-6" />
           </Section>
         </main>
-      </div>
+      </SketchAnimateProvider>
     </TooltipProvider>
   );
 }

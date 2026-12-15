@@ -46,6 +46,8 @@ export {
 export * from "./progress";
 export * from "./radio-group";
 export * from "./scroll-area";
+export * from "./sketch-scrollbar";
+export * from "./sketch-cursors";
 export * from "./select";
 export * from "./separator";
 export * from "./slider";

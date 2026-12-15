@@ -14,8 +14,8 @@ export function doodlize(Icon: LucideIcon): ComponentType<DoodleIconProps & RefA
         absoluteStrokeWidth={absoluteStrokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={cn("doodle-icon", className)}
-        style={{ filter: "url(#rough)", ...style }}
+        className={cn("doodle-icon sketch-rough", className)}
+        style={style}
         {...props}
       />
     ),

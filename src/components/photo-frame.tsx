@@ -1,12 +1,21 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { sketchAnimateClass } from "../theme/sketch-animate";
 
 export type PhotoFrameProps = HTMLAttributes<HTMLDivElement> & {
   tape?: "coral" | "sky";
   children: ReactNode;
+  /** Boil the sketch border. Inherit `SketchAnimateProvider` when omitted. */
+  animate?: boolean;
 };
 
-export function PhotoFrame({ className, tape = "coral", children, ...props }: PhotoFrameProps) {
+export function PhotoFrame({
+  className,
+  tape = "coral",
+  animate,
+  children,
+  ...props
+}: PhotoFrameProps) {
   return (
     <div className={cn("sketch-tilt relative inline-block bg-card p-3", className)} {...props}>
       <div
@@ -16,7 +25,7 @@ export function PhotoFrame({ className, tape = "coral", children, ...props }: Ph
         )}
         aria-hidden
       />
-      <div className="sketch overflow-hidden">{children}</div>
+      <div className={cn("sketch overflow-hidden", sketchAnimateClass(animate))}>{children}</div>
     </div>
   );
 }

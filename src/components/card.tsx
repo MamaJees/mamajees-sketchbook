@@ -1,11 +1,14 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
+import { sketchAnimateClass } from "../theme/sketch-animate";
 
 export type CardProps = HTMLAttributes<HTMLDivElement> & {
   tone?: "card" | "note" | "peach";
+  /** Boil the sketch border. Inherit `SketchAnimateProvider` when omitted. */
+  animate?: boolean;
 };
 
-export function Card({ className, tone = "card", children, ...props }: CardProps) {
+export function Card({ className, tone = "card", animate, children, ...props }: CardProps) {
   return (
     <div
       className={cn(
@@ -13,6 +16,7 @@ export function Card({ className, tone = "card", children, ...props }: CardProps
         tone === "card" && "bg-card",
         tone === "note" && "bg-sky",
         tone === "peach" && "bg-peach",
+        sketchAnimateClass(animate),
         className,
       )}
       {...props}

@@ -94,7 +94,8 @@
 .scribble-link {
   color: inherit;
   text-decoration: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' fill='none'%3E%3Cpath d='M1 4c6-3 10 1 14-1s8-2 12 0 8 2 12-1' stroke='%23a65d33' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* stroke = light accent coral #e0603f; dark mode uses coral token via hover/accent */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' fill='none'%3E%3Cpath d='M1 4c6-3 10 1 14-1s8-2 12 0 8 2 12-1' stroke='%23e0603f' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: 40px 6px;
@@ -102,16 +103,67 @@
 }
 
 .scribble-link:hover {
-  color: var(--sketch-pen);
-  background-image: linear-gradient(var(--sketch-pen), var(--sketch-pen));
+  color: var(--sketch-accent);
+  background-image: linear-gradient(var(--sketch-accent), var(--sketch-accent));
   background-size: 100% 1.75px;
   background-position: 0 100%;
 }
 
 .sketch-focus:focus-visible {
-  outline: 2px dashed var(--sketch-pen);
+  outline: 2px dashed var(--sketch-accent);
   outline-offset: 4px;
   border-radius: var(--radius-focus);
+}
+
+/* Login doodle-skin equivalent: opt-in root for shared chrome */
+.sketch-skin {
+  color: var(--sketch-ink);
+  background-color: var(--sketch-paper);
+}
+
+/* Washi tape strip (peach light / sky dark) */
+.sketch-tape {
+  position: absolute;
+  z-index: 2;
+  width: 5.5rem;
+  height: 1.4rem;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--sketch-peach) 75%, transparent);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    rgba(255, 255, 255, 0.35) 6px 8px
+  );
+  clip-path: polygon(3% 0, 97% 0, 100% 25%, 96% 50%, 100% 75%, 97% 100%, 3% 100%, 0 75%, 4% 50%, 0 25%);
+}
+
+.dark .sketch-tape {
+  background-color: color-mix(in srgb, var(--sketch-accent) 40%, transparent);
+}
+
+/* Soft IDP / row hover wash */
+.sketch-hover-wash:hover {
+  background-color: color-mix(in srgb, var(--sketch-peach) 45%, transparent);
+}
+
+.dark .sketch-hover-wash:hover {
+  background-color: color-mix(in srgb, var(--sketch-accent) 12%, transparent);
+}
+
+.sketch-tone-accent {
+  color: var(--sketch-accent);
+}
+
+.sketch-tone-coral {
+  color: var(--sketch-coral);
+}
+
+.sketch-tone-ink {
+  color: var(--sketch-ink);
+}
+
+.sketch-tone-sun {
+  color: var(--sketch-sun);
 }
 
 .font-display {
@@ -184,19 +236,90 @@
   filter: url(#rough);
 }
 
-html {
+/* Native window / overflow doodle scrollbar (Firefox + WebKit) */
+html,
+.sketch-canvas {
   scrollbar-color: var(--sketch-graphite) var(--sketch-paper-deep);
   scrollbar-width: thin;
 }
 
-/* Doodlatar / doodle boil */
+html::-webkit-scrollbar,
+.sketch-canvas::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track,
+.sketch-canvas::-webkit-scrollbar-track {
+  background: var(--sketch-paper-deep);
+}
+
+html::-webkit-scrollbar-thumb,
+.sketch-canvas::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--sketch-graphite) 55%, var(--sketch-paper));
+  border: 1.75px solid var(--sketch-ink);
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.sketch-canvas::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--sketch-graphite) 75%, var(--sketch-paper));
+}
+
+html::-webkit-scrollbar-corner,
+.sketch-canvas::-webkit-scrollbar-corner {
+  background: var(--sketch-paper-deep);
+}
+
+/* Rough ink — class so boil can override (inline filter would win over animation) */
+.sketch-rough,
+.doodle-icon,
 .doodlatar-body {
   filter: url(#rough);
 }
 
+/*
+ * Alive boil: swap turbulence seeds so borders / doodles wiggle.
+ * Scope: .sketch-animate-scope (provider) · per-node: .sketch-animate
+ * Opt-out: .sketch-static / .sketch-static-scope
+ */
 @media (prefers-reduced-motion: no-preference) {
-  .doodlatar-boil .doodlatar-body {
+  .doodlatar-boil .doodlatar-body,
+  .sketch-animate-scope .sketch-btn:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-card:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-pill:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-input:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-blob:not(.sketch-static),
+  .sketch-animate-scope .sketch-scroll-thumb:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-rough:not(.sketch-static),
+  .sketch-animate-scope .doodle-icon:not(.sketch-static),
+  .sketch-animate::before,
+  .sketch-animate.sketch-blob,
+  .sketch-animate.sketch-rough,
+  .sketch-animate.doodle-icon {
     animation: sketch-boil 520ms steps(1) infinite;
+  }
+
+  .sketch-animate-scope .sketch-card:not(.sketch-static)::before {
+    animation-duration: 580ms;
+    animation-delay: 40ms;
+  }
+
+  .sketch-animate-scope .sketch-input:not(.sketch-static)::before,
+  .sketch-animate-scope .sketch-pill:not(.sketch-static)::before {
+    animation-duration: 500ms;
+    animation-delay: 70ms;
+  }
+
+  .sketch-animate-scope .sketch-btn:not(.sketch-static)::before {
+    animation-duration: 460ms;
+  }
+
+  .sketch-animate-scope .scribble-link:not(.sketch-static):not(:hover),
+  .scribble-link.sketch-animate:not(:hover) {
+    animation: sketch-scribble-crawl 880ms steps(2) infinite;
   }
 }
 
@@ -210,6 +333,16 @@ html {
   }
   66% {
     filter: url(#rough-3);
+  }
+}
+
+@keyframes sketch-scribble-crawl {
+  0%,
+  100% {
+    background-position: 0 100%;
+  }
+  50% {
+    background-position: -10px 100%;
   }
 }
 
@@ -329,7 +462,22 @@ html {
     transition: none;
   }
 
-  .doodlatar-boil .doodlatar-body {
+  .doodlatar-boil .doodlatar-body,
+  .sketch-animate-scope .sketch-btn::before,
+  .sketch-animate-scope .sketch-card::before,
+  .sketch-animate-scope .sketch-pill::before,
+  .sketch-animate-scope .sketch-input::before,
+  .sketch-animate-scope .sketch::before,
+  .sketch-animate-scope .sketch-blob,
+  .sketch-animate-scope .sketch-scroll-thumb::before,
+  .sketch-animate-scope .sketch-rough,
+  .sketch-animate-scope .doodle-icon,
+  .sketch-animate::before,
+  .sketch-animate.sketch-blob,
+  .sketch-animate.sketch-rough,
+  .sketch-animate.doodle-icon,
+  .sketch-animate-scope .scribble-link,
+  .scribble-link.sketch-animate {
     animation: none;
   }
 

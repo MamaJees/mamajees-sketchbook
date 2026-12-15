@@ -11,6 +11,8 @@ export {
   Squiggle,
   Sparkle,
   Cart,
+  WashiTape,
+  SketchScene,
 } from "./doodles";
 export * from "./icons";
 export * from "./components";
@@ -19,3 +21,8 @@ export {
   sketchThemeScript,
   type SketchTheme,
 } from "./theme/use-sketch-theme";
+export {
+  SketchAnimateProvider,
+  useSketchAnimate,
+  sketchAnimateClass,
+} from "./theme/sketch-animate";

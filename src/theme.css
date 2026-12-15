@@ -1,16 +1,20 @@
-/* MamaJees sketchbook tokens — colors from DESIGN.md; hand fonts from Hamza sketchbook grammar */
+/* MamaJees sketchbook tokens — playful food paper; light orange / dark blue accent */
 
 @theme {
-  --color-paper: #f2ebdc;
-  --color-paper-deep: #d9c6b0;
+  --color-paper: #fbfaf7;
+  --color-paper-deep: #f3f0e9;
   --color-card: #ffffff;
-  --color-ink: #262626;
-  --color-graphite: #5c534a;
-  --color-pen: #112026;
-  --color-coral: #a65d33;
-  --color-peach: #e8c4a8;
-  --color-sky: #c5d4d8;
-  --color-aqua: #5a9aa8;
+  --color-ink: #1f1d1a;
+  --color-graphite: #57534c;
+  /* Note pen = ink in light (no competing navy CTA) */
+  --color-pen: #1f1d1a;
+  /* Theme accent: sharp coral-orange (light) — flipped in .dark */
+  --color-accent: #e0603f;
+  --color-coral: #e0603f;
+  --color-peach: #ffd8c8;
+  --color-sky: #d9e3ff;
+  /* aqua retired as third accent — aliases sky */
+  --color-aqua: #d9e3ff;
 
   /* fontsource-variable registers "Shantell Sans Variable"; INFM bounce on headings */
   --font-display: "Shantell Sans Variable", "Shantell Sans", cursive, system-ui, sans-serif;
@@ -34,27 +38,32 @@
   --sketch-ink: var(--color-ink);
   --sketch-graphite: var(--color-graphite);
   --sketch-pen: var(--color-pen);
+  --sketch-accent: var(--color-accent);
   --sketch-coral: var(--color-coral);
   --sketch-peach: var(--color-peach);
   --sketch-sky: var(--color-sky);
-  --sketch-aqua: var(--color-aqua);
+  --sketch-aqua: var(--color-sky);
   --sketch-line: var(--sketch-ink);
   --sketch-radius: var(--radius-sketch);
   --sketch-ease: var(--ease-sketch);
+  /* Sun tone for scene doodles */
+  --sketch-sun: #b87d00;
   color-scheme: light;
 }
 
 .dark {
   --color-paper: #1a1917;
   --color-paper-deep: #252422;
-  --color-card: #2a2826;
-  --color-ink: #f2ebdc;
-  --color-graphite: #a39e96;
-  --color-pen: #c5d4d8;
-  --color-coral: #c4784a;
-  --color-peach: #d4a88a;
-  --color-sky: #3d4a4e;
-  --color-aqua: #6aadb8;
+  --color-card: #252422;
+  --color-ink: #fbfaf7;
+  --color-graphite: #c4bfb6;
+  --color-pen: #fbfaf7;
+  /* Dark accent = soft sky blue (playful cool CTA) */
+  --color-accent: #d9e3ff;
+  --color-coral: #ff7a5c;
+  --color-peach: #e8c4b8;
+  --color-sky: #2b4fc9;
+  --color-aqua: #2b4fc9;
 
   --sketch-paper: var(--color-paper);
   --sketch-paper-deep: var(--color-paper-deep);
@@ -62,11 +71,13 @@
   --sketch-ink: var(--color-ink);
   --sketch-graphite: var(--color-graphite);
   --sketch-pen: var(--color-pen);
+  --sketch-accent: var(--color-accent);
   --sketch-coral: var(--color-coral);
   --sketch-peach: var(--color-peach);
   --sketch-sky: var(--color-sky);
-  --sketch-aqua: var(--color-aqua);
+  --sketch-aqua: var(--color-sky);
   --sketch-line: var(--sketch-ink);
+  --sketch-sun: #e8b84a;
   color-scheme: dark;
 }
 
