@@ -2,6 +2,7 @@ import { useMemo, useState, type ComponentType } from "react";
 import * as Lucide from "lucide-react";
 import {
   RoughFilters,
+  DoodlatarRoughFilters,
   Button,
   Input,
   Textarea,
@@ -184,6 +185,7 @@ export function App() {
   return (
     <TooltipProvider>
       <RoughFilters />
+      <DoodlatarRoughFilters />
       <SketchCursors enabled={cursors} />
       <SketchAnimateProvider animate={alive} className="sketch-canvas min-h-screen">
         <header className="sticky top-0 z-40 border-b border-paper-deep/30 bg-paper/90 backdrop-blur-sm">

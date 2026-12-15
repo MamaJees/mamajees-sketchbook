@@ -1,6 +1,6 @@
 # @mamajees/sketchbook
 
-MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, scene helpers, and **Doodlatar**.
+MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, and scene helpers. **Doodlatar** avatars are a separate package ([`@mamajees/doodlatar`](https://github.com/MamaJees/mamajees-doodlatar)), re-exported here for convenience.
 
 **Type:** Shantell Sans Variable (headings, bold + `INFM` bounce) + Farsan (body) + Aref Ruqaa (Urdu titles) + Noto Nastaliq Urdu (Urdu body).
 
@@ -83,6 +83,8 @@ import { Check, ShoppingCart } from "@mamajees/sketchbook/icons";
 <Check className="size-5" />
 <Doodlatar seed="user@example.com" name="Ayesha" />
 ```
+
+Prefer importing avatars from `@mamajees/doodlatar` directly (and `@mamajees/doodlatar/doodlatar.css` + `<DoodlatarRoughFilters />`). Root re-exports remain for existing sketchbook imports.
 
 Light/dark: toggle the `dark` class on `document.documentElement`, or use `useSketchTheme()`. Primary buttons use `bg-accent` (orange ↔ blue with theme).
 

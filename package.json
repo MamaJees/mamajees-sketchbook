@@ -33,7 +33,7 @@
     "build": "BUILD_LIB=1 vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
     "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.json --noEmit",
     "prepublishOnly": "npm run build",
-    "check:doodlatar": "npm run build && node scripts/check-doodlatar.mjs"
+    "check:doodlatar": "node scripts/check-doodlatar.mjs"
   },
   "peerDependencies": {
     "lucide-react": "^0.577.0",
@@ -43,6 +43,7 @@
     "tailwindcss": "^4.0.0"
   },
   "dependencies": {
+    "@mamajees/doodlatar": "file:../mamajees-doodlatar",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0"
   },

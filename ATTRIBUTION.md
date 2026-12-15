@@ -18,7 +18,9 @@ Lucide is based on [Feather](https://feathericons.com):
 
 ### Hand doodles
 
-Food / sketch doodles in `@mamajees/sketchbook` (`Sun`, `Coffee`, `Whisk`, Steam, Chilli, etc.) and **Doodlatar** critter art are original MamaJees Sketchbook artwork.
+Food / sketch doodles in `@mamajees/sketchbook` (`Sun`, `Coffee`, `Whisk`, Steam, Chilli, etc.) are original MamaJees Sketchbook artwork.
+
+**Doodlatar** critter avatars live in [`@mamajees/doodlatar`](https://github.com/MamaJees/mamajees-doodlatar) (re-exported here for convenience).
 
 ### Shar Mouse cursors (not MIT)
 

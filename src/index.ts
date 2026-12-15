@@ -1,7 +1,5 @@
 export { RoughFilters } from "./rough-filters";
 export { cn } from "./lib/cn";
-export { COLORS, getColorHash, hashCode, type ColorShade } from "./lib/doodlatar-colors";
-export * from "./doodlatar";
 export {
   Steam,
   Spoon as SpoonDoodle,
@@ -26,3 +24,22 @@ export {
   useSketchAnimate,
   sketchAnimateClass,
 } from "./theme/sketch-animate";
+
+/** Doodlatar lives in `@mamajees/doodlatar` — re-exported for convenience. */
+export {
+  Doodlatar,
+  DoodleBlobAvatar,
+  DoodlatarRoughFilters,
+  getDoodlatarTraits,
+  getDoodleBlobTraits,
+  seedForCritter,
+  COLORS,
+  getColorHash,
+  hashCode,
+  type DoodlatarProps,
+  type DoodlatarTraits,
+  type DoodleBlobTraits,
+  type BlobVariant,
+  type Critter,
+  type ColorShade,
+} from "@mamajees/doodlatar";

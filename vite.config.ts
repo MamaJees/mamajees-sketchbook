@@ -51,6 +51,7 @@ export default defineConfig({
             "radix-ui",
             "lucide-react",
             "clsx",
+            "@mamajees/doodlatar",
             /^radix-ui\//,
           ],
         },

@@ -274,8 +274,7 @@ html::-webkit-scrollbar-corner,
 
 /* Rough ink — class so boil can override (inline filter would win over animation) */
 .sketch-rough,
-.doodle-icon,
-.doodlatar-body {
+.doodle-icon {
   filter: url(#rough);
 }
 
@@ -285,7 +284,6 @@ html::-webkit-scrollbar-corner,
  * Opt-out: .sketch-static / .sketch-static-scope
  */
 @media (prefers-reduced-motion: no-preference) {
-  .doodlatar-boil .doodlatar-body,
   .sketch-animate-scope .sketch-btn:not(.sketch-static)::before,
   .sketch-animate-scope .sketch-card:not(.sketch-static)::before,
   .sketch-animate-scope .sketch-pill:not(.sketch-static)::before,
@@ -462,7 +460,6 @@ html::-webkit-scrollbar-corner,
     transition: none;
   }
 
-  .doodlatar-boil .doodlatar-body,
   .sketch-animate-scope .sketch-btn::before,
   .sketch-animate-scope .sketch-card::before,
   .sketch-animate-scope .sketch-pill::before,
