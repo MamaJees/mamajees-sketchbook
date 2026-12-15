@@ -43,7 +43,7 @@
     "tailwindcss": "^4.0.0"
   },
   "dependencies": {
-    "@mamajees/doodlatar": "file:../mamajees-doodlatar",
+    "@mamajees/doodlatar": "^0.1.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0"
   },

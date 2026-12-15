@@ -1,6 +1,6 @@
 # @mamajees/sketchbook
 
-MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, and scene helpers. **Doodlatar** avatars are a separate package ([`@mamajees/doodlatar`](https://github.com/MamaJees/mamajees-doodlatar)), re-exported here for convenience.
+MamaJees **default** design system: playful food sketchbook tokens + doodle UI. **Radix** owns accessible behavior; this package wraps it with sketch chrome, rough SVG edges, food doodles, and scene helpers. **Doodlatar** avatars are a separate package ([`@mamajees/doodlatar`](https://www.npmjs.com/package/@mamajees/doodlatar) on npm), re-exported here for convenience.
 
 **Type:** Shantell Sans Variable (headings, bold + `INFM` bounce) + Farsan (body) + Aref Ruqaa (Urdu titles) + Noto Nastaliq Urdu (Urdu body).
 
