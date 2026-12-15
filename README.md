@@ -15,7 +15,7 @@ Visual source of truth: [exploration `docs/design/DESIGN.md`](https://github.com
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.2.0
+npm install github:MamaJees/mamajees-sketchbook#v0.3.0
 ```
 
 When published:
