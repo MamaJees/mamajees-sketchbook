@@ -107,6 +107,24 @@ npm run build    # dist/ for publish
 npm run check:doodlatar
 ```
 
+**Gaze:** wrap fields in `SketchFieldCompanion` (`lookAwayOnReveal` for password). **Theme lab:** `SketchThemeLab` + `SKETCH_THEME_PRESETS` / `applySketchPalette`.
+
+## Host the demo (GitHub Pages)
+
+Public gallery: `https://mamajees.github.io/mamajees-sketchbook/`
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**
+2. Push to `main` (workflow `.github/workflows/pages.yml` builds `playground-dist` and deploys)
+3. Wait for the **Deploy playground to GitHub Pages** run to finish
+4. Open the site URL above
+
+Local production-like preview:
+
+```bash
+npm run build:playground
+npm run preview:playground
+```
+
 ## License
 
 MIT — see also [ATTRIBUTION.md](./ATTRIBUTION.md) for third-party fonts and Lucide/Feather.

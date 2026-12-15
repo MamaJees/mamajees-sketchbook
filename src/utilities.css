@@ -453,11 +453,52 @@ html::-webkit-scrollbar-corner,
   }
 }
 
+/* Gaze companion face */
+.sketch-gaze-face {
+  filter: url(#rough);
+}
+
+.sketch-gaze-caption {
+  min-height: 1rem;
+}
+
+.sketch-field-companion {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-gaze-face .sketch-gaze-body {
+    animation: sketch-boil 520ms steps(1) infinite;
+  }
+
+  .sketch-gaze-face:not(.sketch-gaze-sleepy) .sketch-gaze-eyes {
+    animation: sketch-blink 4.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+@keyframes sketch-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sketch-card,
   .sketch-tilt,
   .sketch-switch-thumb {
     transition: none;
+  }
+
+  .sketch-gaze-face .sketch-gaze-body,
+  .sketch-gaze-face .sketch-gaze-eyes {
+    animation: none;
   }
 
   .sketch-animate-scope .sketch-btn::before,

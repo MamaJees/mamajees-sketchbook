@@ -28,6 +28,8 @@
   ],
   "scripts": {
     "dev": "vite",
+    "build:playground": "PLAYGROUND_BASE=/mamajees-sketchbook/ vite build",
+    "preview:playground": "PLAYGROUND_BASE=/mamajees-sketchbook/ vite preview",
     "generate:icons": "node scripts/generate-doodle-lucide.mjs",
     "prebuild": "npm run generate:icons",
     "build": "BUILD_LIB=1 vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",

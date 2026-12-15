@@ -8,6 +8,8 @@ const isLib = process.env.BUILD_LIB === "1";
 
 export default defineConfig({
   root: isLib ? undefined : ".",
+  // Pages build sets PLAYGROUND_BASE=/mamajees-sketchbook/; local `vite` stays `/`
+  base: isLib ? "/" : process.env.PLAYGROUND_BASE || "/",
   plugins: [
     react(),
     tailwindcss(),

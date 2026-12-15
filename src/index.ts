@@ -25,6 +25,9 @@ export {
   sketchAnimateClass,
 } from "./theme/sketch-animate";
 
+export * from "./gaze";
+export * from "./theme-lab";
+
 /** Doodlatar lives in `@mamajees/doodlatar` — re-exported for convenience. */
 export {
   Doodlatar,

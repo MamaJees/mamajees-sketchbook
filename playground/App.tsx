@@ -19,6 +19,8 @@ import {
   SketchScene,
   SketchAnimateProvider,
   SketchCursors,
+  SketchThemeLab,
+  SketchFieldCompanion,
   useSketchTheme,
   doodlize,
   Accordion,
@@ -247,6 +249,30 @@ export function App() {
               کاغذ، خاکے، اور باورچی خانے کی یادیں — یہ سکیچ بک اسٹورفرنٹ کے لیے ہے۔
             </p>
           </div>
+
+          <Section title="Theme lab">
+            <SketchThemeLab appearance={resolved} />
+          </Section>
+
+          <Section title="Gaze companion">
+            <p className="font-body text-sm text-graphite">
+              Eyes follow the caret while you type. On password fields with{" "}
+              <code className="text-pen">lookAwayOnReveal</code>, Show closes the lids.
+            </p>
+            <div className="grid gap-8 md:grid-cols-2">
+              <SketchFieldCompanion seed={seed}>
+                <Label htmlFor="gaze-email">Email</Label>
+                <Input id="gaze-email" type="email" placeholder="you@example.com" className="mt-2" />
+              </SketchFieldCompanion>
+              <SketchFieldCompanion seed={seed} lookAwayOnReveal>
+                <Label>Password</Label>
+                <PasswordToggleField className="mt-2">
+                  <PasswordToggleFieldInput defaultValue="karahi!" autoComplete="current-password" />
+                  <PasswordToggleFieldToggle />
+                </PasswordToggleField>
+              </SketchFieldCompanion>
+            </div>
+          </Section>
 
           <Section title="Scene & decorations">
             <p className="font-body text-sm text-graphite">
