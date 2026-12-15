@@ -1,6 +1,6 @@
 {
   "name": "@mamajees/sketchbook",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MamaJees storefront sketchbook tokens + doodle UI (Radix wrappers)",
   "license": "MIT",
   "type": "module",
