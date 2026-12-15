@@ -1,0 +1,83 @@
+/* MamaJees sketchbook tokens — colors from DESIGN.md; hand fonts from Hamza sketchbook grammar */
+
+@theme {
+  --color-paper: #f2ebdc;
+  --color-paper-deep: #d9c6b0;
+  --color-card: #ffffff;
+  --color-ink: #262626;
+  --color-graphite: #5c534a;
+  --color-pen: #112026;
+  --color-coral: #a65d33;
+  --color-peach: #e8c4a8;
+  --color-sky: #c5d4d8;
+  --color-aqua: #5a9aa8;
+
+  /* fontsource-variable registers "Shantell Sans Variable"; INFM bounce on headings */
+  --font-display: "Shantell Sans Variable", "Shantell Sans", cursive, system-ui, sans-serif;
+  --font-body: "Farsan", ui-sans-serif, system-ui, sans-serif;
+  /* Aref Ruqaa = pen-like Urdu display; Nastaliq = longer Urdu copy */
+  --font-urdu: "Aref Ruqaa", "Noto Nastaliq Urdu", serif;
+  --font-urdu-body: "Noto Nastaliq Urdu", "Aref Ruqaa", serif;
+
+  --radius-sketch: 18px 6px 22px 8px / 8px 22px 6px 18px;
+  --radius-blob: 12px 5px 14px 6px / 6px 14px 5px 12px;
+  --radius-focus: 6px;
+
+  --ease-sketch: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-motion: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --sketch-paper: var(--color-paper);
+  --sketch-paper-deep: var(--color-paper-deep);
+  --sketch-card: var(--color-card);
+  --sketch-ink: var(--color-ink);
+  --sketch-graphite: var(--color-graphite);
+  --sketch-pen: var(--color-pen);
+  --sketch-coral: var(--color-coral);
+  --sketch-peach: var(--color-peach);
+  --sketch-sky: var(--color-sky);
+  --sketch-aqua: var(--color-aqua);
+  --sketch-line: var(--sketch-ink);
+  --sketch-radius: var(--radius-sketch);
+  --sketch-ease: var(--ease-sketch);
+  color-scheme: light;
+}
+
+.dark {
+  --color-paper: #1a1917;
+  --color-paper-deep: #252422;
+  --color-card: #2a2826;
+  --color-ink: #f2ebdc;
+  --color-graphite: #a39e96;
+  --color-pen: #c5d4d8;
+  --color-coral: #c4784a;
+  --color-peach: #d4a88a;
+  --color-sky: #3d4a4e;
+  --color-aqua: #6aadb8;
+
+  --sketch-paper: var(--color-paper);
+  --sketch-paper-deep: var(--color-paper-deep);
+  --sketch-card: var(--color-card);
+  --sketch-ink: var(--color-ink);
+  --sketch-graphite: var(--color-graphite);
+  --sketch-pen: var(--color-pen);
+  --sketch-coral: var(--color-coral);
+  --sketch-peach: var(--color-peach);
+  --sketch-sky: var(--color-sky);
+  --sketch-aqua: var(--color-aqua);
+  --sketch-line: var(--sketch-ink);
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sketch-peach) 70%, transparent);
+  color: var(--sketch-ink);
+}
+
+/* Theme swap: kill color transitions for one frame (better-motion) */
+html.sketch-theme-switching *,
+html.sketch-theme-switching *::before,
+html.sketch-theme-switching *::after {
+  transition: none !important;
+}

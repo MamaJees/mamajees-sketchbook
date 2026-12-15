@@ -1,0 +1,348 @@
+/* Sketch chrome utilities — mechanics from login doodle-skin, MamaJees tokens */
+
+.sketch-canvas {
+  background-color: var(--sketch-paper);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sketch-ink) 13%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 22px 22px;
+  color: var(--sketch-ink);
+  font-family: var(--font-body);
+}
+
+.dark .sketch-canvas {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--sketch-ink) 8%, transparent) 1px,
+    transparent 1.4px
+  );
+}
+
+.sketch,
+.sketch-btn,
+.sketch-card,
+.sketch-pill,
+.sketch-input {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--sketch-radius);
+}
+
+.sketch::before,
+.sketch-btn::before,
+.sketch-card::before,
+.sketch-pill::before,
+.sketch-input::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--sketch-line);
+  border-radius: var(--sketch-radius);
+  pointer-events: none;
+  filter: url(#rough);
+}
+
+.sketch-btn::before,
+.sketch-pill::before,
+.sketch-input::before {
+  border-width: 1.75px;
+}
+
+.sketch-btn::before {
+  border-color: currentColor;
+}
+
+.sketch-card {
+  background-color: var(--sketch-card);
+  transform: rotate(-0.6deg);
+  transition: transform 200ms var(--sketch-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sketch-card:hover {
+    transform: rotate(0deg);
+  }
+}
+
+.sketch-tilt {
+  transform: rotate(-1.2deg);
+  transition: transform 200ms var(--sketch-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sketch-tilt:hover {
+    transform: rotate(0deg);
+  }
+}
+
+.marker {
+  background-image: linear-gradient(
+    transparent 12%,
+    color-mix(in srgb, var(--sketch-peach) 88%, transparent) 12%,
+    color-mix(in srgb, var(--sketch-peach) 88%, transparent) 74%,
+    transparent 74%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.scribble-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' fill='none'%3E%3Cpath d='M1 4c6-3 10 1 14-1s8-2 12 0 8 2 12-1' stroke='%23a65d33' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 40px 6px;
+  padding-bottom: 0.15em;
+}
+
+.scribble-link:hover {
+  color: var(--sketch-pen);
+  background-image: linear-gradient(var(--sketch-pen), var(--sketch-pen));
+  background-size: 100% 1.75px;
+  background-position: 0 100%;
+}
+
+.sketch-focus:focus-visible {
+  outline: 2px dashed var(--sketch-pen);
+  outline-offset: 4px;
+  border-radius: var(--radius-focus);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "INFM" 90;
+}
+
+/* Normal / hand body copy — Farsan */
+.font-hand,
+.font-body {
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 1.5;
+}
+
+.font-urdu-body {
+  font-family: var(--font-urdu-body);
+  line-height: 1.9;
+}
+
+/* Uneven “blob” thumb for switches / radios */
+.sketch-blob {
+  border-radius: var(--radius-blob);
+  border: 1.75px solid var(--sketch-ink);
+  background: var(--sketch-card);
+  filter: url(#rough);
+}
+
+/* Doodle scrollbar thumb */
+.sketch-scrollbar {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  background: transparent;
+  padding: 3px;
+  transition: background-color 150ms ease-out;
+}
+
+.sketch-scrollbar[data-orientation="vertical"] {
+  width: 0.85rem;
+}
+
+.sketch-scrollbar[data-orientation="horizontal"] {
+  height: 0.85rem;
+  flex-direction: column;
+}
+
+.sketch-scroll-thumb {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 1.5rem;
+  background: var(--sketch-paper-deep);
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+}
+
+.sketch-scroll-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1.75px solid var(--sketch-ink);
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#rough);
+}
+
+html {
+  scrollbar-color: var(--sketch-graphite) var(--sketch-paper-deep);
+  scrollbar-width: thin;
+}
+
+/* Doodlatar / doodle boil */
+.doodlatar-body {
+  filter: url(#rough);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodlatar-boil .doodlatar-body {
+    animation: sketch-boil 520ms steps(1) infinite;
+  }
+}
+
+@keyframes sketch-boil {
+  0%,
+  100% {
+    filter: url(#rough);
+  }
+  33% {
+    filter: url(#rough-2);
+  }
+  66% {
+    filter: url(#rough-3);
+  }
+}
+
+/* Bubble popover / hover-card enter-exit (better-motion: ease-out, exit shorter) */
+.sketch-bubble {
+  transform-origin: var(--radix-popover-content-transform-origin, var(--radix-hover-card-content-transform-origin, center));
+  will-change: transform, opacity, filter;
+}
+
+.sketch-bubble[data-state="open"] {
+  animation: sketch-bubble-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.sketch-bubble[data-state="closed"] {
+  animation: sketch-bubble-out 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.sketch-bubble[data-state="closed"]::after {
+  content: "";
+  position: absolute;
+  inset: 40% 35%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, var(--sketch-coral) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 80% 25%, var(--sketch-pen) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 55% 75%, var(--sketch-coral) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 30% 80%, var(--sketch-ink) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 55%, var(--sketch-peach) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 45% 15%, var(--sketch-ink) 0 1.5px, transparent 2px);
+  animation: sketch-splash 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes sketch-bubble-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+    filter: blur(3px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes sketch-bubble-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.35);
+    filter: blur(2px);
+  }
+}
+
+@keyframes sketch-splash {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* Hover card soft float (lighter than popover bubble) */
+.sketch-hover-card[data-state="open"] {
+  animation: sketch-hover-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.sketch-hover-card[data-state="closed"] {
+  animation: sketch-hover-out 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes sketch-hover-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes sketch-hover-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-card,
+  .sketch-tilt,
+  .sketch-switch-thumb {
+    transition: none;
+  }
+
+  .doodlatar-boil .doodlatar-body {
+    animation: none;
+  }
+
+  .sketch-bubble[data-state="open"],
+  .sketch-bubble[data-state="closed"],
+  .sketch-bubble[data-state="closed"]::after,
+  .sketch-hover-card[data-state="open"],
+  .sketch-hover-card[data-state="closed"] {
+    animation: none;
+  }
+
+  .sketch-bubble[data-state="open"],
+  .sketch-hover-card[data-state="open"] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,38 @@
+/* full = wght + INFM (+ other axes) so bounce works; family name is "Shantell Sans Variable" */
+@import "@fontsource-variable/shantell-sans/full.css";
+@import "@fontsource/farsan/latin.css";
+@import "@fontsource/farsan/latin-ext.css";
+@import "@fontsource/aref-ruqaa/400.css";
+@import "@fontsource/aref-ruqaa/700.css";
+@import "@fontsource/noto-nastaliq-urdu/400.css";
+@import "@fontsource/noto-nastaliq-urdu/700.css";
+
+@import "tailwindcss";
+@import "../src/theme.css";
+@import "../src/utilities.css";
+@source "../src";
+@source "./**/*.{tsx,ts}";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--sketch-paper);
+  color: var(--sketch-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "INFM" 90;
+  text-wrap: balance;
+}

@@ -1,0 +1,60 @@
+import { Slot } from "radix-ui";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef } from "react";
+import { cn } from "../lib/cn";
+
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** `sketch` is an alias for `outline`. */
+  variant?: "primary" | "outline" | "ghost" | "sketch";
+  asChild?: boolean;
+  leadingIcon?: ReactNode;
+  trailingIcon?: ReactNode;
+};
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      className,
+      variant = "primary",
+      asChild = false,
+      type = "button",
+      leadingIcon,
+      trailingIcon,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot.Root : "button";
+    const resolved = variant === "sketch" ? "outline" : variant;
+    return (
+      <Comp
+        ref={ref}
+        type={asChild ? undefined : type}
+        className={cn(
+          "sketch-btn sketch-focus font-display inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-6 py-3.5 text-lg leading-relaxed font-bold tracking-tight transition-[transform,background-color,color,box-shadow] duration-150 ease-out",
+          "[&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+          resolved === "primary" &&
+            "bg-ink text-paper hover:bg-pen enabled:active:scale-[0.96]",
+          resolved === "outline" &&
+            "bg-card text-ink hover:bg-peach/55 enabled:active:scale-[0.96]",
+          resolved === "ghost" &&
+            "bg-transparent text-ink hover:bg-peach/40 enabled:active:scale-[0.96]",
+          className,
+        )}
+        {...props}
+      >
+        {asChild ? (
+          children
+        ) : (
+          <>
+            {leadingIcon}
+            {children}
+            {trailingIcon}
+          </>
+        )}
+      </Comp>
+    );
+  },
+);
+Button.displayName = "Button";
