@@ -113,10 +113,14 @@ npm run check:doodlatar
 
 Public gallery: `https://mamajees.github.io/mamajees-sketchbook/`
 
-1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. Push to `main` (workflow `.github/workflows/pages.yml` builds `playground-dist` and deploys)
-3. Wait for the **Deploy playground to GitHub Pages** run to finish
-4. Open the site URL above
+The workflow builds the Vite playground into `playground-dist` and pushes it to the **`gh-pages`** branch (do **not** deploy `main` — that serves the Vite source and shows a blank page).
+
+1. Push to `main` (or run **Actions → Deploy playground to GitHub Pages → Run workflow**)
+2. Wait for that workflow to finish (creates/updates `gh-pages`)
+3. **Settings → Pages → Build and deployment**
+   - Source: **Deploy from a branch**
+   - Branch: **`gh-pages`** / **`/(root)`** → Save
+4. Open https://mamajees.github.io/mamajees-sketchbook/ (hard-refresh if cached)
 
 Local production-like preview:
 
