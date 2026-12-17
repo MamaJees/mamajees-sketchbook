@@ -19,13 +19,13 @@ MamaJees **default** design system: playful food sketchbook tokens + doodle UI. 
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.6.0
+npm install github:MamaJees/mamajees-sketchbook#v0.6.2
 ```
 
 When published:
 
 ```bash
-npm install @mamajees/sketchbook@^0.6.0
+npm install @mamajees/sketchbook@^0.6.2
 ```
 
 Local path while developing the package:
