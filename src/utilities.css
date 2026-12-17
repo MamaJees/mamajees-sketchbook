@@ -556,16 +556,18 @@ html::-webkit-scrollbar-corner,
 }
 
 /* Focus lens — zoom clipped to glass circle; doodle rim + handle sit in chrome */
-.sketch-focus-lens-chrome {
-  filter: url(#rough);
-}
-
 .sketch-focus-lens-zoom {
   border-radius: 50%;
   overflow: hidden;
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--sketch-ink) 18%, transparent),
     0 6px 16px color-mix(in srgb, var(--sketch-ink) 16%, transparent);
+}
+
+/* Preflight sets img{max-width:100%} — that clamps the zoom clone to the lens (= looks smaller). */
+.sketch-focus-lens-zoom-img {
+  max-width: none !important;
+  max-height: none !important;
 }
 
 .sketch-warm-tooltip[data-state="open"] {

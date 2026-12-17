@@ -18,7 +18,7 @@ export type FocusLensActivation = "hover" | "press" | "auto";
 export type FocusLensProps = {
   src: string;
   alt: string;
-  /** Magnification factor relative to the displayed photo. Default 2.2 */
+  /** Magnification factor relative to the displayed photo. Default 2.5 */
   zoom?: number;
   /** Glass circle diameter in px. Default 168 */
   diameter?: number;
@@ -39,7 +39,7 @@ export type FocusLensProps = {
 export function FocusLens({
   src,
   alt,
-  zoom = 2.2,
+  zoom = 2.5,
   diameter = 168,
   activation = "auto",
   className,
@@ -161,16 +161,20 @@ export function FocusLens({
     top: `calc(${pos.y * 100}% - ${glassOffset + diameter / 2}px)`,
   };
 
-  // Magnify the *displayed* photo (same box + object-cover), not % of the lens disc.
-  const zoomInnerStyle: CSSProperties =
+  // Pixel-sized clone of the displayed photo (defeats preflight max-width:100% on img).
+  const zoomImgStyle: CSSProperties | undefined =
     box.w > 0 && box.h > 0
       ? {
-          width: box.w,
-          height: box.h,
-          transform: `translate(${diameter / 2 - pos.x * box.w * zoom}px, ${diameter / 2 - pos.y * box.h * zoom}px) scale(${zoom})`,
-          transformOrigin: "0 0",
+          position: "absolute",
+          width: box.w * zoom,
+          height: box.h * zoom,
+          maxWidth: "none",
+          maxHeight: "none",
+          left: diameter / 2 - pos.x * box.w * zoom,
+          top: diameter / 2 - pos.y * box.h * zoom,
+          objectFit: "cover",
         }
-      : { width: "100%", height: "100%" };
+      : undefined;
 
   const hoverHandlers =
     mode === "hover"
@@ -235,17 +239,10 @@ export function FocusLens({
           ? `Lens at ${Math.round(pos.x * 100)} percent across, ${Math.round(pos.y * 100)} percent down.`
           : "Lens off."}
       </span>
-      {active ? (
-        <div
-          className={cn(
-            "sketch-focus-lens-chrome pointer-events-none absolute z-10",
-            !reduced && sketchAnimateClass(animate ?? true),
-          )}
-          style={chromeStyle}
-          aria-hidden
-        >
+      {active && zoomImgStyle ? (
+        <div className="sketch-focus-lens-chrome pointer-events-none absolute z-10" style={chromeStyle} aria-hidden>
           <div
-            className="sketch-focus-lens-zoom absolute overflow-hidden"
+            className="sketch-focus-lens-zoom absolute overflow-hidden rounded-full"
             style={{
               width: diameter,
               height: diameter,
@@ -253,16 +250,16 @@ export function FocusLens({
               top: glassOffset,
             }}
           >
-            <div style={zoomInnerStyle}>
-              <img
-                src={src}
-                alt=""
-                className="block h-full w-full object-cover"
-                draggable={false}
-              />
-            </div>
+            {/* ponytail: pixel box + max-width:none — Tailwind preflight clamps img to lens and looks zoomed-out */}
+            <img
+              src={src}
+              alt=""
+              className="sketch-focus-lens-zoom-img"
+              style={zoomImgStyle}
+              draggable={false}
+            />
           </div>
-          <MagnifierRim clipId={clipId} />
+          <MagnifierRim clipId={clipId} animate={animate} reduced={reduced} />
         </div>
       ) : null}
     </div>
@@ -270,11 +267,22 @@ export function FocusLens({
 }
 
 /** Circle on the zoom disc; handle drawn only outside the glass. */
-function MagnifierRim({ clipId }: { clipId: string }) {
+function MagnifierRim({
+  clipId,
+  animate,
+  reduced,
+}: {
+  clipId: string;
+  animate?: boolean;
+  reduced: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 100 100"
-      className="sketch-rough pointer-events-none absolute inset-0 h-full w-full text-ink"
+      className={cn(
+        "sketch-rough pointer-events-none absolute inset-0 h-full w-full text-ink",
+        !reduced && sketchAnimateClass(animate ?? true),
+      )}
       fill="none"
       stroke="currentColor"
       strokeWidth="3.2"
@@ -282,7 +290,6 @@ function MagnifierRim({ clipId }: { clipId: string }) {
       aria-hidden
     >
       <defs>
-        {/* Evenodd: full frame minus glass circle → handle stays outside */}
         <clipPath id={clipId} clipRule="evenodd">
           <path d="M0 0H100V100H0Z M38 38m-34 0a34 34 0 1 0 68 0a34 34 0 1 0-68 0" />
         </clipPath>
