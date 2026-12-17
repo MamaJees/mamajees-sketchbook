@@ -5,8 +5,11 @@ import { cn } from "../lib/cn";
 import { sketchAnimateClass } from "../theme/sketch-animate";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** `sketch` is an alias for `outline`. */
-  variant?: "primary" | "outline" | "ghost" | "sketch";
+  /**
+   * `sketch` and `secondary` alias `outline` (card fill + peach hover) —
+   * use for WhatsApp / secondary shop CTAs. Prefer `asChild` for links.
+   */
+  variant?: "primary" | "outline" | "ghost" | "sketch" | "secondary";
   asChild?: boolean;
   leadingIcon?: ReactNode;
   trailingIcon?: ReactNode;
@@ -30,7 +33,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const Comp = asChild ? Slot.Root : "button";
-    const resolved = variant === "sketch" ? "outline" : variant;
+    const resolved =
+      variant === "sketch" || variant === "secondary" ? "outline" : variant;
     return (
       <Comp
         ref={ref}

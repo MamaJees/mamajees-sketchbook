@@ -5,6 +5,7 @@ export * from "./card";
 export * from "./badge";
 export * from "./scribble-link";
 export * from "./photo-frame";
+export * from "./product-card";
 
 export * from "./accordion";
 export * from "./alert-dialog";

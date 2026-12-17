@@ -8,20 +8,31 @@ MamaJees **default** design system: playful food sketchbook tokens + doodle UI. 
 
 **Icons:** Hand food doodles on the package root; **all Lucide icons** doodlized at `@mamajees/sketchbook/icons`. Scene: `WashiTape`, `SketchScene`. Licenses: [ATTRIBUTION.md](./ATTRIBUTION.md).
 
-Visual source of truth: [exploration `docs/design/DESIGN.md`](https://github.com/Ahmed-Mohiuddin-Shah/exploration/blob/main/docs/design/DESIGN.md) (local clone may differ). Custom-login should consume this package rather than forking a palette.
+**Implementation / code source of truth:** this package (`src/`) plus the playground gallery (`npm run dev` / [mamajees.github.io/mamajees-sketchbook](https://mamajees.github.io/mamajees-sketchbook/)). **Do not invent** sketch chrome, button washes, tape, or product cards in consuming apps (`mamajees-udcop`, custom-login) — change this repo and demo it in `playground/App.tsx`, then bump consumers.
+
+**Brand / intent SoT:** [exploration `docs/design/DESIGN.md`](https://github.com/Ahmed-Mohiuddin-Shah/exploration/blob/main/docs/design/DESIGN.md) (local clone may differ).
+
+**Paper canvas:** never set the CSS `background` shorthand on `.sketch-canvas` in apps — it wipes the package dotted wash. Override `background-color` only if needed.
 
 ## Install
 
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.4.0
+npm install github:MamaJees/mamajees-sketchbook#v0.5.0
 ```
 
 When published:
 
 ```bash
 npm install @mamajees/sketchbook
+```
+
+Local path while developing the package:
+
+```bash
+npm install ~/Documents/projects/mamajees-sketchbook
+# or file:../mamajees-sketchbook
 ```
 
 **Peers:** `react` ^19, `react-dom` ^19, `tailwindcss` ^4, `radix-ui`, `lucide-react`.

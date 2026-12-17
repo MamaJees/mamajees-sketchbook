@@ -10,6 +10,7 @@ import {
   Badge,
   ScribbleLink,
   PhotoFrame,
+  ProductCard,
   Doodlatar,
   Squiggle,
   Sun,
@@ -428,10 +429,16 @@ export function App() {
           <Section title="Buttons & links">
             <div className="flex flex-wrap items-center gap-3">
               <Button leadingIcon={<ShoppingCart />}>Primary order</Button>
-              <Button variant="outline" trailingIcon={<ArrowRight />}>
+              <Button variant="secondary" trailingIcon={<ArrowRight />}>
                 Order via WhatsApp
               </Button>
               <Button variant="ghost">Ghost note</Button>
+              <Button asChild variant="primary">
+                <a href="#buttons">Link as primary</a>
+              </Button>
+              <Button asChild variant="secondary">
+                <a href="#buttons">Link as secondary</a>
+              </Button>
               <ScribbleLink href="#buttons">Scribble link</ScribbleLink>
             </div>
           </Section>
@@ -463,15 +470,18 @@ export function App() {
 
           <Section title="Cards & badges">
             <div className="grid gap-6 md:grid-cols-2">
-              <Card>
-                <h3 className="font-display text-xl">Product card</h3>
-                <p className="mt-2 text-graphite">White stock on cream with a sketch outline.</p>
-                <div className="mt-4 flex gap-2">
+              <ProductCard
+                title="Chicken karahi"
+                titleUr="چکن کڑاہی"
+                price="Rs. 1,200"
+                badge="Advance order"
+                href="#cards"
+              >
+                <div className="mt-2 flex flex-wrap gap-2">
                   <Badge tone="peach">Fresh</Badge>
                   <Badge tone="sky">Frozen</Badge>
-                  <Badge>Advance</Badge>
                 </div>
-              </Card>
+              </ProductCard>
               <Card tone="note">
                 <h3 className="font-display text-xl">Note card</h3>
                 <p className="mt-2">Sky wash for promos and kitchen notes.</p>

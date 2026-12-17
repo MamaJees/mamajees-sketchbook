@@ -12,8 +12,21 @@ export {
   WashiTape,
   SketchScene,
 } from "./doodles";
+/** Hand food doodles + doodlize — Lucide set lives at `@mamajees/sketchbook/icons` only. */
 export * from "./icons";
 export * from "./components";
+/** Explicit so UI `Badge` / `ProductCard` win over any Lucide name clash in consumers' type graphs. */
+export {
+  Badge,
+  Tag,
+  type BadgeProps,
+  ProductCard,
+  type ProductCardProps,
+  Button,
+  type ButtonProps,
+  Card,
+  type CardProps,
+} from "./components";
 export {
   useSketchTheme,
   sketchThemeScript,
