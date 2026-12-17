@@ -454,6 +454,144 @@ html::-webkit-scrollbar-corner,
 }
 
 /* Gaze companion face */
+/* Screen-reader only (carousel / lens live regions) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Photo carousel paper transitions */
+.sketch-carousel-tape-lift {
+  transform: translateY(-14px) rotate(-14deg);
+}
+
+@keyframes sketch-carousel-polaroid-out {
+  to {
+    opacity: 0;
+    transform: translateX(28%) translateY(8%) rotate(3.5deg);
+  }
+}
+
+@keyframes sketch-carousel-polaroid-in {
+  from {
+    opacity: 0.85;
+    transform: translateY(6%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sketch-carousel-calendar-out {
+  to {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: skewX(-2deg) translateY(12%);
+  }
+}
+
+@keyframes sketch-carousel-calendar-in {
+  from {
+    opacity: 0.7;
+    clip-path: inset(0 0 35% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sketch-carousel-washi-out {
+  to {
+    opacity: 0;
+    transform: rotateY(-55deg) translateX(-12%) scale(0.92);
+    transform-origin: left center;
+  }
+}
+
+@keyframes sketch-carousel-washi-in {
+  from {
+    opacity: 0.6;
+    transform: rotateY(18deg) scale(0.96);
+    transform-origin: right center;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sketch-carousel-exit-polaroid {
+  animation: sketch-carousel-polaroid-out 300ms ease-out forwards;
+}
+
+.sketch-carousel-enter-polaroid {
+  animation: sketch-carousel-polaroid-in 260ms ease-out both;
+}
+
+.sketch-carousel-exit-calendar {
+  animation: sketch-carousel-calendar-out 300ms ease-out forwards;
+}
+
+.sketch-carousel-enter-calendar {
+  animation: sketch-carousel-calendar-in 280ms ease-out both;
+}
+
+.sketch-carousel-exit-washi {
+  animation: sketch-carousel-washi-out 400ms ease-out forwards;
+  transform-style: preserve-3d;
+}
+
+.sketch-carousel-enter-washi {
+  animation: sketch-carousel-washi-in 320ms ease-out both;
+  transform-style: preserve-3d;
+}
+
+/* Focus lens doodle glass */
+.sketch-focus-lens-glass {
+  border-radius: 50%;
+  border: 2.5px solid var(--sketch-line);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--sketch-ink) 20%, transparent),
+    0 6px 16px color-mix(in srgb, var(--sketch-ink) 18%, transparent);
+  overflow: hidden;
+  filter: url(#rough);
+}
+
+.sketch-warm-tooltip[data-state="open"] {
+  animation: sketch-warm-tooltip-in 200ms ease-out both;
+}
+
+.sketch-warm-tooltip[data-state="closed"] {
+  animation: sketch-warm-tooltip-out 150ms ease-out both;
+}
+
+@keyframes sketch-warm-tooltip-in {
+  from {
+    opacity: 0;
+    transform: rotate(-1deg) translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes sketch-warm-tooltip-out {
+  to {
+    opacity: 0;
+    transform: rotate(-1deg) translateY(3px) scale(0.98);
+  }
+}
+
 .sketch-gaze-face {
   filter: url(#rough);
 }
@@ -523,12 +661,25 @@ html::-webkit-scrollbar-corner,
   .sketch-bubble[data-state="closed"],
   .sketch-bubble[data-state="closed"]::after,
   .sketch-hover-card[data-state="open"],
-  .sketch-hover-card[data-state="closed"] {
+  .sketch-hover-card[data-state="closed"],
+  .sketch-warm-tooltip[data-state="open"],
+  .sketch-warm-tooltip[data-state="closed"],
+  .sketch-carousel-exit-polaroid,
+  .sketch-carousel-enter-polaroid,
+  .sketch-carousel-exit-calendar,
+  .sketch-carousel-enter-calendar,
+  .sketch-carousel-exit-washi,
+  .sketch-carousel-enter-washi {
     animation: none;
   }
 
   .sketch-bubble[data-state="open"],
-  .sketch-hover-card[data-state="open"] {
+  .sketch-hover-card[data-state="open"],
+  .sketch-warm-tooltip[data-state="open"] {
     opacity: 1;
+  }
+
+  .sketch-carousel-tape-lift {
+    transform: none;
   }
 }

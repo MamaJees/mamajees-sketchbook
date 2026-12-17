@@ -19,13 +19,13 @@ MamaJees **default** design system: playful food sketchbook tokens + doodle UI. 
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.5.3
+npm install github:MamaJees/mamajees-sketchbook#v0.6.0
 ```
 
 When published:
 
 ```bash
-npm install @mamajees/sketchbook
+npm install @mamajees/sketchbook@^0.6.0
 ```
 
 Local path while developing the package:
@@ -118,6 +118,10 @@ import { Check, ShoppingCart } from "@mamajees/sketchbook/icons";
 ```
 
 Prefer importing avatars from `@mamajees/doodlatar` directly (and `@mamajees/doodlatar/doodlatar.css` + `<DoodlatarRoughFilters />`). Root re-exports remain for existing sketchbook imports.
+
+**PhotoCarousel:** multi-image gallery with paper transitions `polaroid` | `calendar` | `washi` | `random`, optional thumbs, and a CSS **FocusLens** doodle magnifier (pointer + keyboard; Escape clears). Under `prefers-reduced-motion`, slides cross-fade without tear/peel travel.
+
+**WarmTooltip:** `WarmTooltipProvider` + `WarmTooltip` / `WarmTooltipTrigger` / `WarmTooltipContent` — peach/paper sketch tip with warm-group delay (first open waits; siblings open instantly while warm). Keep thin `Tooltip*` for navy ink tips.
 
 Light/dark: toggle the `dark` class on `document.documentElement`, or use `useSketchTheme()`. Primary buttons use `bg-accent` (orange ↔ blue with theme).
 

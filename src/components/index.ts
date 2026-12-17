@@ -5,6 +5,9 @@ export * from "./card";
 export * from "./badge";
 export * from "./scribble-link";
 export * from "./photo-frame";
+export * from "./photo-carousel";
+export * from "./focus-lens";
+export * from "./warm-tooltip";
 export * from "./product-card";
 
 export * from "./accordion";

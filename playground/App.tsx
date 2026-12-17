@@ -10,6 +10,8 @@ import {
   Badge,
   ScribbleLink,
   PhotoFrame,
+  PhotoCarousel,
+  FocusLens,
   ProductCard,
   Doodlatar,
   Squiggle,
@@ -79,6 +81,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
   TooltipContent,
+  WarmTooltipProvider,
+  WarmTooltip,
+  WarmTooltipTrigger,
+  WarmTooltipContent,
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,
@@ -108,6 +114,21 @@ import { ArrowRight, ShoppingCart, doodleLucideNames } from "@mamajees/sketchboo
 
 const CRITTER_DEMOS: Critter[] = ["blob", "cat", "bean", "bird", "chilli"];
 
+const CAROUSEL_DEMO_IMAGES = [
+  {
+    src: "https://picsum.photos/seed/mamajees-karahi/640/480",
+    alt: "Karahi in a hand-drawn bowl",
+  },
+  {
+    src: "https://picsum.photos/seed/mamajees-sobat/640/480",
+    alt: "Balochi sobat platter",
+  },
+  {
+    src: "https://picsum.photos/seed/mamajees-shawl/640/480",
+    alt: "Embroidered shawl detail",
+  },
+];
+
 const doodleIconCache = new Map<string, ComponentType<{ className?: string }>>();
 
 function getDoodleLucideIcon(name: string) {
@@ -128,6 +149,26 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <Squiggle />
       <div className="space-y-4 pt-2">{children}</div>
     </section>
+  );
+}
+
+function CarouselRandomDemo() {
+  const [key, setKey] = useState(0);
+  return (
+    <div className="space-y-3">
+      <p className="font-body text-sm text-graphite">
+        Picks polaroid, calendar, or washi per navigation. Re-roll remounts with a fresh first pick.
+      </p>
+      <Button type="button" variant="sketch" onClick={() => setKey((k) => k + 1)}>
+        Re-roll mount
+      </Button>
+      <PhotoCarousel
+        key={key}
+        className="max-w-lg"
+        transition="random"
+        images={CAROUSEL_DEMO_IMAGES}
+      />
+    </div>
   );
 }
 
@@ -492,6 +533,86 @@ export function App() {
                   Food photo
                 </div>
             </PhotoFrame>
+          </Section>
+
+          <Section title="Photo carousel — Polaroid">
+            <p className="font-body text-sm text-graphite">
+              Tip and slide the top print; next sits underneath. Arrow keys when the stage is focused.
+            </p>
+            <PhotoCarousel
+              className="max-w-lg"
+              transition="polaroid"
+              images={CAROUSEL_DEMO_IMAGES}
+            />
+          </Section>
+
+          <Section title="Photo carousel — Calendar tear">
+            <p className="font-body text-sm text-graphite">
+              Rough edge tear-down via clip-path. Reduced motion = opacity swap only.
+            </p>
+            <PhotoCarousel
+              className="max-w-lg"
+              transition="calendar"
+              images={CAROUSEL_DEMO_IMAGES}
+            />
+          </Section>
+
+          <Section title="Photo carousel — Washi peel">
+            <p className="font-body text-sm text-graphite">
+              Tape lifts, then a corner peel / flip.
+            </p>
+            <PhotoCarousel
+              className="max-w-lg"
+              transition="washi"
+              images={CAROUSEL_DEMO_IMAGES}
+            />
+          </Section>
+
+          <Section title="Photo carousel — Random">
+            <CarouselRandomDemo />
+          </Section>
+
+          <Section title="Focus lens">
+            <p className="font-body text-sm text-graphite">
+              Hold pointer or press Enter/Space, then move with pointer or arrows. Escape clears.
+            </p>
+            <div className="sketch-tilt sketch max-w-md overflow-hidden bg-card p-2">
+              <WashiTape className="absolute -top-2 left-8 -rotate-6" />
+              <FocusLens
+                className="aspect-[4/3] w-full"
+                src={CAROUSEL_DEMO_IMAGES[0]!.src}
+                alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
+              />
+            </div>
+          </Section>
+
+          <Section title="Warm tooltip">
+            <p className="font-body text-sm text-graphite">
+              First tip waits; siblings open instantly while the group stays warm. Navy{" "}
+              <code className="text-pen">Tooltip</code> remains for generic ink tips.
+            </p>
+            <WarmTooltipProvider>
+              <div className="flex flex-wrap gap-3">
+                <WarmTooltip>
+                  <WarmTooltipTrigger asChild>
+                    <Button variant="sketch">Spice</Button>
+                  </WarmTooltipTrigger>
+                  <WarmTooltipContent>Chef-set heat — peach paper tip.</WarmTooltipContent>
+                </WarmTooltip>
+                <WarmTooltip>
+                  <WarmTooltipTrigger asChild>
+                    <Button variant="sketch">Allergens</Button>
+                  </WarmTooltipTrigger>
+                  <WarmTooltipContent>Contains gluten &amp; dairy.</WarmTooltipContent>
+                </WarmTooltip>
+                <WarmTooltip>
+                  <WarmTooltipTrigger asChild>
+                    <Button variant="sketch">Lead time</Button>
+                  </WarmTooltipTrigger>
+                  <WarmTooltipContent>About 4 hours advance notice.</WarmTooltipContent>
+                </WarmTooltip>
+              </div>
+            </WarmTooltipProvider>
           </Section>
 
           <Section title="Doodlized Lucide icons">
