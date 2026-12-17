@@ -35,8 +35,8 @@ export {
 export {
   SketchAnimateProvider,
   useSketchAnimate,
-  sketchAnimateClass,
 } from "./theme/sketch-animate";
+export { sketchAnimateClass } from "./theme/sketch-animate-class";
 
 export * from "./gaze";
 export * from "./theme-lab";

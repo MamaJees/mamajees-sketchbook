@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useId, useState } from "react";
 import curNormal from "../assets/cursors/shar-mouse-outlined/001_shar-mouse_normal.png";
 import curHelp from "../assets/cursors/shar-mouse-outlined/002_shar-mouse_help.png";

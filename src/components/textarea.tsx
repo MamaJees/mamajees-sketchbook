@@ -1,6 +1,6 @@
 import type { TextareaHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   /** Boil the sketch border. Inherit `SketchAnimateProvider` when omitted. */

@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type CardProps = HTMLAttributes<HTMLDivElement> & {
   tone?: "card" | "note" | "peach";

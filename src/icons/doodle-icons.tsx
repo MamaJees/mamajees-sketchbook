@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type DoodleFoodIconProps = SVGProps<SVGSVGElement> & {
   /** Boil the rough stroke. Inherit `SketchAnimateProvider` when omitted. */

@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   /** Boil the sketch border. Inherit `SketchAnimateProvider` when omitted. */

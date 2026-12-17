@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type PhotoFrameProps = HTMLAttributes<HTMLDivElement> & {
   tape?: "coral" | "sky";

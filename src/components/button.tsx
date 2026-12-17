@@ -1,8 +1,10 @@
+"use client";
+
 import { Slot } from "radix-ui";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   /**

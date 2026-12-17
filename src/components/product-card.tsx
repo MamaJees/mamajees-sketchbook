@@ -1,8 +1,10 @@
+"use client";
+
 import type { HTMLAttributes, ReactNode } from "react";
 import { forwardRef } from "react";
 import { cn } from "../lib/cn";
 import { WashiTape } from "../doodles";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 import { Badge } from "./badge";
 
 export type ProductCardProps = HTMLAttributes<HTMLElement> & {

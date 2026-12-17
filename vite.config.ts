@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve } from "node:path";
 import dts from "vite-plugin-dts";
+import preserveDirectives from "rollup-preserve-directives";
 
 const isLib = process.env.BUILD_LIB === "1";
 
@@ -46,6 +47,7 @@ export default defineConfig({
           fileName: (_format, entryName) => `${entryName}.js`,
         },
         rollupOptions: {
+          plugins: [preserveDirectives()],
           external: [
             "react",
             "react-dom",
@@ -56,6 +58,12 @@ export default defineConfig({
             "@mamajees/doodlatar",
             /^radix-ui\//,
           ],
+          // Per-file modules so Next can honor `"use client"` on Button etc.
+          output: {
+            preserveModules: true,
+            preserveModulesRoot: "src",
+            entryFileNames: "[name].js",
+          },
         },
         outDir: "dist",
         emptyOutDir: true,

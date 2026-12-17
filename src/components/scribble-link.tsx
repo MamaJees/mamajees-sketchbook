@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
 export type ScribbleLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** Crawl the accent underline. Inherit `SketchAnimateProvider` when omitted. */

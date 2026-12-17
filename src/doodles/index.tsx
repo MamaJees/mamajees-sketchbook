@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode, SVGProps } from "react";
 import { cn } from "../lib/cn";
-import { sketchAnimateClass } from "../theme/sketch-animate";
+import { sketchAnimateClass } from "../theme/sketch-animate-class";
 import { Moon, Stars, Sun } from "../icons/doodle-icons";
 
 type Props = SVGProps<SVGSVGElement> & {

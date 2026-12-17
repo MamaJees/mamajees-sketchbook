@@ -1,5 +1,9 @@
+"use client";
+
 import { createContext, useContext, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+
+export { sketchAnimateClass } from "./sketch-animate-class";
 
 const SketchAnimateContext = createContext(false);
 
@@ -34,14 +38,4 @@ export function SketchAnimateProvider({
 export function useSketchAnimate(override?: boolean) {
   const scope = useContext(SketchAnimateContext);
   return override ?? scope;
-}
-
-/**
- * Class for a single control.
- * `true` → force boil · `false` → force static · `undefined` → inherit scope.
- */
-export function sketchAnimateClass(animate?: boolean) {
-  if (animate === true) return "sketch-animate";
-  if (animate === false) return "sketch-static";
-  return undefined;
 }
