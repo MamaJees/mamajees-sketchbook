@@ -576,13 +576,15 @@ export function App() {
             <p className="font-body text-sm text-graphite">
               Hold pointer or press Enter/Space, then move with pointer or arrows. Escape clears.
             </p>
-            <div className="sketch-tilt sketch max-w-md overflow-hidden bg-card p-2">
-              <WashiTape className="absolute -top-2 left-8 -rotate-6" />
-              <FocusLens
-                className="aspect-[4/3] w-full"
-                src={CAROUSEL_DEMO_IMAGES[0]!.src}
-                alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
-              />
+            <div className="sketch-tilt sketch relative max-w-md overflow-visible bg-card p-2">
+              <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
+              <div className="overflow-hidden">
+                <FocusLens
+                  className="aspect-[4/3] w-full"
+                  src={CAROUSEL_DEMO_IMAGES[0]!.src}
+                  alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
+                />
+              </div>
             </div>
           </Section>
 
