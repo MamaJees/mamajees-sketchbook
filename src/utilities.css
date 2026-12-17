@@ -555,15 +555,17 @@ html::-webkit-scrollbar-corner,
   transform-style: preserve-3d;
 }
 
-/* Focus lens doodle glass */
-.sketch-focus-lens-glass {
-  border-radius: 50%;
-  border: 2.5px solid var(--sketch-line);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--sketch-ink) 20%, transparent),
-    0 6px 16px color-mix(in srgb, var(--sketch-ink) 18%, transparent);
-  overflow: hidden;
+/* Focus lens — zoom clipped to glass circle; doodle rim + handle sit in chrome */
+.sketch-focus-lens-chrome {
   filter: url(#rough);
+}
+
+.sketch-focus-lens-zoom {
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--sketch-ink) 18%, transparent),
+    0 6px 16px color-mix(in srgb, var(--sketch-ink) 16%, transparent);
 }
 
 .sketch-warm-tooltip[data-state="open"] {

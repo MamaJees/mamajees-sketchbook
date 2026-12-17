@@ -196,6 +196,7 @@ export function PhotoCarousel({
                     src={img.src}
                     alt={img.alt}
                     animate={animate}
+                    activation="hover"
                     className="h-full w-full"
                   />
                 ) : (

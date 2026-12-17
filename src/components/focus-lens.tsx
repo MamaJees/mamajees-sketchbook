@@ -13,13 +13,21 @@ import {
 import { cn } from "../lib/cn";
 import { sketchAnimateClass } from "../theme/sketch-animate-class";
 
+export type FocusLensActivation = "hover" | "press";
+
 export type FocusLensProps = {
   src: string;
   alt: string;
   /** Magnification factor. Default 2.2 */
   zoom?: number;
-  /** Lens diameter in px. Default 128 */
+  /** Glass circle diameter in px. Default 168 */
   diameter?: number;
+  /**
+   * When the lens appears.
+   * - `hover` (default): while pointer is over the photo
+   * - `press`: while pointer button is held
+   */
+  activation?: FocusLensActivation;
   className?: string;
   /** Boil the doodle glass rim. Inherit provider when omitted. */
   animate?: boolean;
@@ -31,16 +39,23 @@ export function FocusLens({
   src,
   alt,
   zoom = 2.2,
-  diameter = 128,
+  diameter = 168,
+  activation = "hover",
   className,
   animate,
   disabled = false,
 }: FocusLensProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const liveId = useId();
-  const [active, setActive] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [pointerOn, setPointerOn] = useState(false);
   const [pos, setPos] = useState({ x: 0.5, y: 0.5 });
   const [reduced, setReduced] = useState(false);
+
+  const active = !disabled && (pinned || pointerOn);
+  // viewBox 0–100: glass circle cx=38 cy=38 r=34 → glass box 4–72 (68 units)
+  const glassFrac = 0.68;
+  const chrome = diameter / glassFrac;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,7 +77,13 @@ export function FocusLens({
   }, []);
 
   const onPointerMove = (e: ReactPointerEvent) => {
-    if (disabled || !active) return;
+    if (disabled) return;
+    if (activation === "hover") {
+      setPointerOn(true);
+      setFromClient(e.clientX, e.clientY);
+      return;
+    }
+    if (!pointerOn && !pinned) return;
     setFromClient(e.clientX, e.clientY);
   };
 
@@ -70,12 +91,13 @@ export function FocusLens({
     if (disabled) return;
     const step = e.shiftKey ? 0.08 : 0.03;
     if (e.key === "Escape") {
-      setActive(false);
+      setPinned(false);
+      setPointerOn(false);
       return;
     }
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      setActive((v) => !v);
+      setPinned((v) => !v);
       return;
     }
     if (!active) return;
@@ -94,21 +116,66 @@ export function FocusLens({
 
   useEffect(() => {
     if (!active) return;
-    const onUp = () => setActive(false);
-    window.addEventListener("blur", onUp);
-    return () => window.removeEventListener("blur", onUp);
+    const onBlur = () => {
+      setPinned(false);
+      setPointerOn(false);
+    };
+    window.addEventListener("blur", onBlur);
+    return () => window.removeEventListener("blur", onBlur);
   }, [active]);
 
-  const lensStyle: CSSProperties = {
+  // Chrome origin = glass center (diameter/2 into the glass box at 4% offset)
+  const glassOffset = chrome * ((38 - 34) / 100); // 4% of chrome
+  const chromeStyle: CSSProperties = {
+    width: chrome,
+    height: chrome,
+    left: `calc(${pos.x * 100}% - ${glassOffset + diameter / 2}px)`,
+    top: `calc(${pos.y * 100}% - ${glassOffset + diameter / 2}px)`,
+  };
+
+  const zoomStyle: CSSProperties = {
     width: diameter,
     height: diameter,
-    left: `calc(${pos.x * 100}% - ${diameter / 2}px)`,
-    top: `calc(${pos.y * 100}% - ${diameter / 2}px)`,
+    left: glassOffset,
+    top: glassOffset,
     backgroundImage: `url(${src})`,
     backgroundRepeat: "no-repeat",
     backgroundSize: `${zoom * 100}%`,
+    // Sample under the glass center (cursor), not the chrome origin
     backgroundPosition: `${pos.x * 100}% ${pos.y * 100}%`,
   };
+
+  const hoverHandlers =
+    activation === "hover"
+      ? {
+          onPointerEnter: (e: ReactPointerEvent) => {
+            if (disabled) return;
+            setPointerOn(true);
+            setFromClient(e.clientX, e.clientY);
+          },
+          onPointerLeave: () => {
+            if (!pinned) setPointerOn(false);
+          },
+        }
+      : {};
+
+  const pressHandlers =
+    activation === "press"
+      ? {
+          onPointerDown: (e: ReactPointerEvent) => {
+            if (disabled) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            setPointerOn(true);
+            setFromClient(e.clientX, e.clientY);
+          },
+          onPointerUp: () => {
+            if (!pinned) setPointerOn(false);
+          },
+          onPointerCancel: () => {
+            if (!pinned) setPointerOn(false);
+          },
+        }
+      : {};
 
   return (
     <div
@@ -120,7 +187,9 @@ export function FocusLens({
       aria-label={
         active
           ? "Focus lens active. Arrow keys move. Escape or Enter exits."
-          : "Activate focus lens. Enter or Space to open, then move pointer or arrows."
+          : activation === "hover"
+            ? "Focus lens. Move pointer over the photo, or Enter to pin."
+            : "Focus lens. Hold pointer, or Enter to pin."
       }
       className={cn(
         "sketch-focus-lens relative isolate overflow-hidden outline-none",
@@ -128,16 +197,10 @@ export function FocusLens({
         disabled && "pointer-events-none opacity-60",
         className,
       )}
-      onPointerDown={(e) => {
-        if (disabled) return;
-        e.currentTarget.setPointerCapture(e.pointerId);
-        setActive(true);
-        setFromClient(e.clientX, e.clientY);
-      }}
       onPointerMove={onPointerMove}
-      onPointerUp={() => setActive(false)}
-      onPointerCancel={() => setActive(false)}
       onKeyDown={onKeyDown}
+      {...hoverHandlers}
+      {...pressHandlers}
     >
       <img src={src} alt={alt} className="block h-full w-full object-cover" draggable={false} />
       <span id={liveId} className="sr-only">
@@ -148,12 +211,13 @@ export function FocusLens({
       {active ? (
         <div
           className={cn(
-            "sketch-focus-lens-glass pointer-events-none absolute z-10",
+            "sketch-focus-lens-chrome pointer-events-none absolute z-10",
             !reduced && sketchAnimateClass(animate ?? true),
           )}
-          style={lensStyle}
+          style={chromeStyle}
           aria-hidden
         >
+          <div className="sketch-focus-lens-zoom absolute" style={zoomStyle} />
           <MagnifierRim />
         </div>
       ) : null}
@@ -161,20 +225,22 @@ export function FocusLens({
   );
 }
 
+/** Circle sits on the zoom disc; handle sticks out past the glass. */
 function MagnifierRim() {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 100 100"
       className="sketch-rough pointer-events-none absolute inset-0 h-full w-full text-ink"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.2"
+      strokeWidth="3.2"
       strokeLinecap="round"
       aria-hidden
     >
-      <circle cx="28" cy="28" r="18" />
-      <path d="M40 40 L56 56" />
-      <path d="M18 22 Q28 16 38 22" opacity="0.45" />
+      <circle cx="38" cy="38" r="34" />
+      <path d="M62 62 L90 90" strokeWidth="5" />
+      <path d="M62 62 L90 90" strokeWidth="2.2" opacity="0.35" />
+      <path d="M18 28 Q38 16 58 28" opacity="0.4" strokeWidth="2" />
     </svg>
   );
 }

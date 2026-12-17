@@ -574,16 +574,37 @@ export function App() {
 
           <Section title="Focus lens">
             <p className="font-body text-sm text-graphite">
-              Hold pointer or press Enter/Space, then move with pointer or arrows. Escape clears.
+              Default <code className="text-pen">activation=&quot;hover&quot;</code>. Optional{" "}
+              <code className="text-pen">press</code> shows the glass only while the button is held.
+              Enter/Space pins; Escape clears.
             </p>
-            <div className="sketch-tilt sketch relative max-w-md overflow-visible bg-card p-2">
-              <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
-              <div className="overflow-hidden">
-                <FocusLens
-                  className="aspect-[4/3] w-full"
-                  src={CAROUSEL_DEMO_IMAGES[0]!.src}
-                  alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
-                />
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-2">
+                <p className="font-hand text-sm text-ink">Hover</p>
+                <div className="sketch-tilt sketch relative overflow-visible bg-card p-2">
+                  <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
+                  <div className="overflow-hidden">
+                    <FocusLens
+                      className="aspect-[4/3] w-full"
+                      src={CAROUSEL_DEMO_IMAGES[0]!.src}
+                      alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="font-hand text-sm text-ink">Press</p>
+                <div className="sketch-tilt sketch relative overflow-visible bg-card p-2">
+                  <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
+                  <div className="overflow-hidden">
+                    <FocusLens
+                      activation="press"
+                      className="aspect-[4/3] w-full"
+                      src={CAROUSEL_DEMO_IMAGES[1]!.src}
+                      alt={CAROUSEL_DEMO_IMAGES[1]!.alt}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </Section>

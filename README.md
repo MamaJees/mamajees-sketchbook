@@ -119,7 +119,7 @@ import { Check, ShoppingCart } from "@mamajees/sketchbook/icons";
 
 Prefer importing avatars from `@mamajees/doodlatar` directly (and `@mamajees/doodlatar/doodlatar.css` + `<DoodlatarRoughFilters />`). Root re-exports remain for existing sketchbook imports.
 
-**PhotoCarousel:** multi-image gallery with paper transitions `polaroid` | `calendar` | `washi` | `random`, optional thumbs, and a CSS **FocusLens** doodle magnifier (pointer + keyboard; Escape clears). Under `prefers-reduced-motion`, slides cross-fade without tear/peel travel.
+**PhotoCarousel:** multi-image gallery with paper transitions `polaroid` | `calendar` | `washi` | `random`, optional thumbs, and a CSS **FocusLens** doodle magnifier (zoom inside the glass circle, handle outside). Default `activation="hover"`; pass `activation="press"` for hold-to-magnify. Keyboard pin with Enter/Space; Escape clears. Under `prefers-reduced-motion`, slides cross-fade without tear/peel travel.
 
 **WarmTooltip:** `WarmTooltipProvider` + `WarmTooltip` / `WarmTooltipTrigger` / `WarmTooltipContent` — peach/paper sketch tip with warm-group delay (first open waits; siblings open instantly while warm). Keep thin `Tooltip*` for navy ink tips.
 
