@@ -5,6 +5,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
   type HTMLAttributes,
 } from "react";
@@ -65,6 +66,7 @@ export function PhotoCarousel({
     pickTransition(transition === "random" ? "polaroid" : transition),
   );
   const [reduced, setReduced] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -78,6 +80,13 @@ export function PhotoCarousel({
     if (transition !== "random") setFx(transition);
   }, [transition]);
 
+  useEffect(
+    () => () => {
+      if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    },
+    [],
+  );
+
   const count = images.length;
   const safeIndex = count === 0 ? 0 : ((index % count) + count) % count;
   const active = images[safeIndex];
@@ -89,6 +98,10 @@ export function PhotoCarousel({
       if (target === safeIndex) return;
       const chosen = pickTransition(transition);
       setFx(chosen);
+      if (leaveTimer.current) {
+        clearTimeout(leaveTimer.current);
+        leaveTimer.current = null;
+      }
       if (reduced) {
         setIndex(target);
         setLeaving(null);
@@ -96,7 +109,10 @@ export function PhotoCarousel({
       }
       setLeaving(safeIndex);
       setIndex(target);
-      window.setTimeout(() => setLeaving(null), chosen === "washi" ? 420 : 320);
+      leaveTimer.current = setTimeout(() => {
+        setLeaving(null);
+        leaveTimer.current = null;
+      }, chosen === "washi" ? 420 : 320);
     },
     [count, reduced, safeIndex, transition],
   );
@@ -196,7 +212,7 @@ export function PhotoCarousel({
                     src={img.src}
                     alt={img.alt}
                     animate={animate}
-                    activation="hover"
+                    activation="auto"
                     className="h-full w-full"
                   />
                 ) : (

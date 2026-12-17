@@ -574,9 +574,9 @@ export function App() {
 
           <Section title="Focus lens">
             <p className="font-body text-sm text-graphite">
-              Default <code className="text-pen">activation=&quot;hover&quot;</code>. Optional{" "}
-              <code className="text-pen">press</code> shows the glass only while the button is held.
-              Enter/Space pins; Escape clears.
+              Default <code className="text-pen">activation=&quot;auto&quot;</code> (hover on
+              mouse, press on touch). Override with <code className="text-pen">hover</code> /{" "}
+              <code className="text-pen">press</code>. Enter/Space pins; Escape clears.
             </p>
             <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-2">
