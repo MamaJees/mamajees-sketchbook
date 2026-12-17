@@ -19,7 +19,7 @@ MamaJees **default** design system: playful food sketchbook tokens + doodle UI. 
 Until the package is on the npm registry:
 
 ```bash
-npm install github:MamaJees/mamajees-sketchbook#v0.5.1
+npm install github:MamaJees/mamajees-sketchbook#v0.5.2
 ```
 
 When published:
@@ -48,6 +48,27 @@ npm install ~/Documents/projects/mamajees-sketchbook
 ```
 
 Fonts ship inside the package (OFL). No Google Fonts or `@fontsource/*` required.
+
+**Font flash:** faces use `font-display: swap`. Preload the two first-paint Latin files in `<head>` so they resolve before paint (same URLs the CSS will use). Do **not** put font binaries in `localStorage` — that is only for the tiny theme preference (`sketchThemeScript`). The browser HTTP cache handles repeat visits.
+
+```html
+<link
+  rel="preload"
+  href="/node_modules/@mamajees/sketchbook/dist/fonts/files/shantell-sans-latin-full-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/node_modules/@mamajees/sketchbook/dist/fonts/files/farsan-latin-400-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+```
+
+Stable package exports (frameworks may prefer these): `@mamajees/sketchbook/fonts/shantell-latin.woff2`, `@mamajees/sketchbook/fonts/farsan-latin.woff2`. In Next.js, `next/font/local` against those files (with `preload: true`) is the preferred consumer path.
 
 Mount filters + cursors once in the root layout (filters required for sketch outlines; cursors default on):
 
