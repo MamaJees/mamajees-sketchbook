@@ -172,6 +172,38 @@ function CarouselRandomDemo() {
   );
 }
 
+function CarouselAutoScrollDemo() {
+  const [ms, setMs] = useState(4000);
+  return (
+    <div className="space-y-3">
+      <p className="font-body text-sm text-graphite">
+        Optional <code className="text-pen">autoScrollMs</code> advances on a timer. Hover or
+        press-hold on the carousel pauses; leave to resume. Honors{" "}
+        <code className="text-pen">prefers-reduced-motion</code>.
+      </p>
+      <label className="font-hand flex flex-wrap items-center gap-2 text-sm text-ink">
+        Interval
+        <select
+          className="sketch-input min-h-10 rounded-md px-2"
+          value={ms}
+          onChange={(e) => setMs(Number(e.target.value))}
+        >
+          <option value={2500}>2.5s</option>
+          <option value={4000}>4s</option>
+          <option value={6000}>6s</option>
+          <option value={0}>Off</option>
+        </select>
+      </label>
+      <PhotoCarousel
+        className="max-w-lg"
+        transition="polaroid"
+        autoScrollMs={ms || undefined}
+        images={CAROUSEL_DEMO_IMAGES}
+      />
+    </div>
+  );
+}
+
 function LucideDoodleGallery() {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
@@ -537,7 +569,8 @@ export function App() {
 
           <Section title="Photo carousel — Polaroid">
             <p className="font-body text-sm text-graphite">
-              Tip and slide the top print; next sits underneath. Arrow keys when the stage is focused.
+              Tip and slide the top print; next sits underneath. Arrow keys when the stage is
+              focused. Active slide fills the frame (lens + plain img).
             </p>
             <PhotoCarousel
               className="max-w-lg"
@@ -572,6 +605,10 @@ export function App() {
             <CarouselRandomDemo />
           </Section>
 
+          <Section title="Photo carousel — Auto scroll">
+            <CarouselAutoScrollDemo />
+          </Section>
+
           <Section title="Focus lens">
             <p className="font-body text-sm text-graphite">
               Default <code className="text-pen">activation=&quot;auto&quot;</code> (hover on
@@ -583,12 +620,14 @@ export function App() {
                 <p className="font-hand text-sm text-ink">Hover</p>
                 <div className="sketch-tilt sketch relative overflow-visible bg-card p-2">
                   <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
-                  <div className="overflow-hidden">
-                    <FocusLens
-                      className="aspect-[4/3] w-full"
-                      src={CAROUSEL_DEMO_IMAGES[0]!.src}
-                      alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
-                    />
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="absolute inset-0">
+                      <FocusLens
+                        className="h-full w-full"
+                        src={CAROUSEL_DEMO_IMAGES[0]!.src}
+                        alt={CAROUSEL_DEMO_IMAGES[0]!.alt}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -596,13 +635,15 @@ export function App() {
                 <p className="font-hand text-sm text-ink">Press</p>
                 <div className="sketch-tilt sketch relative overflow-visible bg-card p-2">
                   <WashiTape className="absolute -top-2 left-8 z-10 -rotate-6" />
-                  <div className="overflow-hidden">
-                    <FocusLens
-                      activation="press"
-                      className="aspect-[4/3] w-full"
-                      src={CAROUSEL_DEMO_IMAGES[1]!.src}
-                      alt={CAROUSEL_DEMO_IMAGES[1]!.alt}
-                    />
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="absolute inset-0">
+                      <FocusLens
+                        activation="press"
+                        className="h-full w-full"
+                        src={CAROUSEL_DEMO_IMAGES[1]!.src}
+                        alt={CAROUSEL_DEMO_IMAGES[1]!.alt}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
