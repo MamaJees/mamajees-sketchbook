@@ -35,6 +35,11 @@ export type PhotoCarouselProps = Omit<
   transition?: PhotoCarouselTransition;
   /** Enable focus lens on the active slide. Default true. */
   lens?: boolean;
+  /**
+   * Auto-advance interval in ms. Omit / `0` / negative = off.
+   * Pauses while pointer/finger is over the carousel (or reduced-motion).
+   */
+  autoScrollMs?: number;
   /** Boil sketch borders / glass. Inherit provider when omitted. */
   animate?: boolean;
 };
@@ -54,8 +59,11 @@ export function PhotoCarousel({
   images,
   transition = "polaroid",
   lens = true,
+  autoScrollMs,
   animate,
   className,
+  onPointerEnter,
+  onPointerLeave,
   ...props
 }: PhotoCarouselProps) {
   const labelId = useId();
@@ -66,6 +74,7 @@ export function PhotoCarousel({
     pickTransition(transition === "random" ? "polaroid" : transition),
   );
   const [reduced, setReduced] = useState(false);
+  const [paused, setPaused] = useState(false);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -117,6 +126,17 @@ export function PhotoCarousel({
     [count, reduced, safeIndex, transition],
   );
 
+  const intervalMs =
+    typeof autoScrollMs === "number" && autoScrollMs > 0 ? autoScrollMs : 0;
+
+  useEffect(() => {
+    if (intervalMs <= 0 || count <= 1 || paused || reduced) return;
+    const id = window.setInterval(() => {
+      go(safeIndex + 1);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [intervalMs, count, paused, reduced, go, safeIndex]);
+
   const thumbs = useMemo(() => images, [images]);
 
   if (!active) {
@@ -141,6 +161,14 @@ export function PhotoCarousel({
       aria-roledescription="carousel"
       aria-labelledby={labelId}
       className={cn("sketch-photo-carousel relative w-full", className)}
+      onPointerEnter={(e) => {
+        onPointerEnter?.(e);
+        if (intervalMs > 0) setPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        if (intervalMs > 0) setPaused(false);
+      }}
       {...props}
     >
       <p id={labelId} className="sr-only">
@@ -195,6 +223,8 @@ export function PhotoCarousel({
               <div
                 key={`${img.src}-${i}`}
                 className={cn(
+                  // absolute inset-0 — not h-full: % height collapses when the
+                  // FocusLens root sizes to its img intrinsic box (tiny corner).
                   "absolute inset-0",
                   isIncoming && "z-[1]",
                   isLeaving && "z-[2]",
@@ -208,18 +238,21 @@ export function PhotoCarousel({
                 aria-hidden={!isIncoming}
               >
                 {lens && isIncoming && leaving === null ? (
-                  <FocusLens
-                    src={img.src}
-                    alt={img.alt}
-                    animate={animate}
-                    activation="auto"
-                    className="h-full w-full"
-                  />
+                  // Wrapper owns absolute fill so FocusLens can stay `relative` for the lens chrome.
+                  <div className="absolute inset-0">
+                    <FocusLens
+                      src={img.src}
+                      alt={img.alt}
+                      animate={animate}
+                      activation="auto"
+                      className="h-full w-full"
+                    />
+                  </div>
                 ) : (
                   <img
                     src={img.src}
                     alt={isIncoming ? img.alt : ""}
-                    className="h-full w-full object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                     draggable={false}
                   />
                 )}

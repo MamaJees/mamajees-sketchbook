@@ -223,6 +223,7 @@ export function FocusLens({
             : "Focus lens. Hold pointer, or Enter to pin."
       }
       className={cn(
+        // `relative` for absolute chrome/img; callers may pass `absolute inset-0` to fill a stage.
         "sketch-focus-lens relative isolate overflow-hidden outline-none",
         "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
         disabled && "pointer-events-none opacity-60",
@@ -233,7 +234,16 @@ export function FocusLens({
       {...hoverHandlers}
       {...pressHandlers}
     >
-      <img src={src} alt={alt} className="block h-full w-full object-cover" draggable={false} />
+      {/*
+        Base photo: keep in normal flow (h/w 100%) so the root gets a box.
+        Absolute-only children collapse the root to 0×0 (empty stage, tiny corner bleed).
+      */}
+      <img
+        src={src}
+        alt={alt}
+        className="block h-full w-full object-cover"
+        draggable={false}
+      />
       <span id={liveId} className="sr-only">
         {active
           ? `Lens at ${Math.round(pos.x * 100)} percent across, ${Math.round(pos.y * 100)} percent down.`

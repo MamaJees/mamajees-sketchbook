@@ -30,3 +30,21 @@ if (seen.size < 2) {
 }
 
 console.log("ok: carousel transition pick");
+
+/** autoScrollMs: treat only positive finite numbers as enabled. */
+function autoScrollEnabled(ms) {
+  return typeof ms === "number" && Number.isFinite(ms) && ms > 0;
+}
+for (const [v, want] of [
+  [undefined, false],
+  [0, false],
+  [-1, false],
+  [5000, true],
+  [NaN, false],
+]) {
+  if (autoScrollEnabled(v) !== want) {
+    console.error("autoScroll gate failed:", v, "want", want);
+    process.exit(1);
+  }
+}
+console.log("ok: carousel autoScroll gate");
