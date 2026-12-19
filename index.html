@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MamaJees Sketchbook</title>
+    <!-- Vite rewrites these to the same hashed assets as fonts.css @font-face -->
+    <link
+      rel="preload"
+      href="/mamajees-sketchbook/assets/shantell-sans-latin-full-normal-BMB_BRHG.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/mamajees-sketchbook/assets/farsan-latin-400-normal-Db8Zup8p.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      (function () {
+        try {
+          var k = "mamajees-sketch-theme";
+          var t = localStorage.getItem(k) || "system";
+          var d =
+            t === "dark" ||
+            (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", d);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/mamajees-sketchbook/assets/index-CvUanXcc.js"></script>
+    <link rel="stylesheet" crossorigin href="/mamajees-sketchbook/assets/index-DrhkSx40.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
