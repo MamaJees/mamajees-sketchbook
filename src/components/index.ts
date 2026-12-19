@@ -1,5 +1,6 @@
 export * from "./button";
 export * from "./input";
+export { QuantityPicker, type QuantityPickerProps } from "./quantity-picker";
 export * from "./textarea";
 export * from "./card";
 export * from "./badge";

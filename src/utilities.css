@@ -638,6 +638,11 @@ html::-webkit-scrollbar-corner,
     transition: none;
   }
 
+  .sketch-qty .sketch-btn {
+    transition: none;
+    transform: none !important;
+  }
+
   .sketch-gaze-face .sketch-gaze-body,
   .sketch-gaze-face .sketch-gaze-eyes {
     animation: none;

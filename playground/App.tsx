@@ -5,6 +5,7 @@ import {
   DoodlatarRoughFilters,
   Button,
   Input,
+  QuantityPicker,
   Textarea,
   Card,
   Badge,
@@ -149,6 +150,47 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <Squiggle />
       <div className="space-y-4 pt-2">{children}</div>
     </section>
+  );
+}
+
+function QuantityPickerDemo() {
+  const [qty, setQty] = useState(1);
+  const [capped, setCapped] = useState(2);
+  return (
+    <div className="space-y-4">
+      <p className="font-body text-sm text-graphite">
+        Accent − / + buttons, paper quantity field. 44×44 taps, keyboard arrows, honors{" "}
+        <code className="text-pen">prefers-reduced-motion</code>.
+      </p>
+      <div className="flex flex-wrap items-start gap-8">
+        <div className="flex flex-col items-start gap-2">
+          <Label htmlFor="qty-karahi" className="block">
+            Chicken karahi
+          </Label>
+          <QuantityPicker id="qty-karahi" label="Chicken karahi quantity" value={qty} onValueChange={setQty} />
+          <p className="font-body min-h-5 text-sm text-graphite">Selected: {qty}</p>
+        </div>
+        <div className="flex flex-col items-start gap-2">
+          <Label htmlFor="qty-capped" className="block">
+            Max 4
+          </Label>
+          <QuantityPicker
+            id="qty-capped"
+            label="Capped quantity"
+            min={1}
+            max={4}
+            value={capped}
+            onValueChange={setCapped}
+          />
+          <p className="font-body min-h-5 text-sm text-graphite">Selected: {capped}</p>
+        </div>
+        <div className="flex flex-col items-start gap-2">
+          <Label className="block">Disabled</Label>
+          <QuantityPicker label="Disabled quantity" defaultValue={3} disabled />
+          <p className="font-body min-h-5 text-sm text-graphite">Unavailable</p>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -539,6 +581,10 @@ export function App() {
               </div>
               <Textarea placeholder="Special instructions…" />
             </div>
+          </Section>
+
+          <Section title="Quantity picker">
+            <QuantityPickerDemo />
           </Section>
 
           <Section title="Cards & badges">
